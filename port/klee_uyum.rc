@@ -1,0 +1,29 @@
+# klee: Samsung system + Xiaomi vendor uyumu. Bkz. /system/bin/klee_port.sh (SELinux alani kleeport, Enforcing)
+on post-fs-data
+    exec u:r:kleeport:s0 root root readproc -- /system/bin/klee_port.sh boot
+    start klee_port
+
+service klee_port /system/bin/klee_port.sh serve
+    class late_start
+    user root
+    group root readproc
+    task_profiles ServiceCapacityLow
+
+service klee_gpucomp /system/bin/klee_port.sh sf
+    user root
+    group root graphics
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1
+    start klee_gpucomp
+
+# USB hata ayiklama acikken acilista adbd baslat: gadget HAL (configfs=2) baslatmiyor, HAL uc noktalari beklerken USB hic kalkmiyor
+on boot && property:persist.sys.usb.config=adb
+    start adbd
+
+on boot && property:persist.sys.usb.config=mtp,adb
+    start adbd
+
+on boot && property:persist.sys.usb.config=sec_charging,adb
+    start adbd

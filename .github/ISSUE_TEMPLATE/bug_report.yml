@@ -1,5 +1,5 @@
-name: Bug report (test build)
-description: Something broken in the One UI 9 test build for POCO X8 Pro
+name: Bug report
+description: Something broken in One UI 9 for POCO X8 Pro
 title: "[bug] "
 labels: ["bug"]
 body:
@@ -39,7 +39,7 @@ body:
     id: build
     attributes:
       label: Build and slot
-      placeholder: "o9-65, slot a"
+      placeholder: "o9-68, slot a"
     validations:
       required: true
   - type: textarea

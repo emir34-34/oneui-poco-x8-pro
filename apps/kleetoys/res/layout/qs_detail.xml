@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="8dp" android:paddingBottom="16dp">
+    <LinearLayout android:id="@+id/modes" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" />
+    <LinearLayout android:id="@+id/styles" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="vertical" />
+    <LinearLayout android:id="@+id/colors" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="horizontal" />
+    <TextView style="@style/QsLabel" android:text="@string/brightness" />
+    <LinearLayout android:id="@+id/levels" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" />
+</LinearLayout>

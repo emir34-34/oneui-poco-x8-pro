@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- tools/gen_strings.py uretir; elle duzenleme -->
+<resources>
+    <string name="title">LED de l\'anneau photo</string>
+    <string name="summary">Couleurs, animations, synchro musique</string>
+    <string name="on">Activé</string>
+    <string name="off">Désactivé</string>
+    <string name="cat_effect">Effet</string>
+    <string name="mode">Mode d\'éclairage</string>
+    <string name="m_static">Couleurs fixes</string>
+    <string name="m_anim">Animation</string>
+    <string name="m_hyper">Synchro musique (HyperOS)</string>
+    <string name="m_klee">Synchro musique (basses)</string>
+    <string name="cat_colors">Couleurs</string>
+    <string name="preset">Préréglage</string>
+    <string name="p_custom">Personnalisé</string>
+    <string name="p_rainbow">Arc-en-ciel</string>
+    <string name="p_four">Quatre couleurs</string>
+    <string name="p_mirror">Miroir</string>
+    <string name="corners">Couleurs des coins</string>
+    <string name="c_tl">En haut à gauche</string>
+    <string name="c_tr">En haut à droite</string>
+    <string name="c_br">En bas à droite</string>
+    <string name="c_bl">En bas à gauche</string>
+    <string name="cat_anim">Animation</string>
+    <string name="anim">Style d\'animation</string>
+    <string name="accent">Couleur d\'animation</string>
+    <string name="a0">Comète</string>
+    <string name="a1">Arc-en-ciel tournant</string>
+    <string name="a2">Respiration</string>
+    <string name="a3">Police</string>
+    <string name="a4">Charge</string>
+    <string name="a5">Battement de cœur</string>
+    <string name="a6">Flux de couleurs</string>
+    <string name="brightness">Luminosité</string>
+    <string name="hue">Teinte</string>
+    <string name="sat">Saturation</string>
+    <string name="mic">La synchro musique nécessite l\'accès audio. Seul le volume est lu, rien n\'est enregistré.</string>
+    <string name="notif_ch">Effets lumineux</string>
+    <string name="notif_text">Les lumières de l\'anneau photo sont allumées</string>
+    <string name="notif_stop">Éteindre</string>
+    <string name="footer">Anneau photo POCO X8 Pro · 4 LED</string>
+    <string name="no_service">Service LED indisponible</string>
+    <string name="no_hyper">Mode HyperOS indisponible, mode basses utilisé</string>
+    <string name="m_music">Musique</string>
+    <string name="desc">Éclaire les quatre coins de l\'anneau photo avec vos couleurs, des animations ou la musique en cours.</string>
+    <string name="qs_add">Ajouter au panneau rapide</string>
+    <string name="qs_sum">Touchez pour allumer ou éteindre, maintenez pour les modes et les couleurs</string>
+    <string name="qs_added">Déjà dans le panneau rapide</string>
+    <string name="hyper_sum">L\'éclairage musical d\'origine de Xiaomi</string>
+    <string name="bass_sum">Rouge sur les basses, bleu sur le reste</string>
+</resources>

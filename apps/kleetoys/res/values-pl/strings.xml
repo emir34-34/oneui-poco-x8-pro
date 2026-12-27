@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- tools/gen_strings.py uretir; elle duzenleme -->
+<resources>
+    <string name="title">Dioda pierścienia aparatu</string>
+    <string name="summary">Kolory, animacje, synchronizacja z muzyką</string>
+    <string name="on">Wł.</string>
+    <string name="off">Wył.</string>
+    <string name="cat_effect">Efekt</string>
+    <string name="mode">Tryb światła</string>
+    <string name="m_static">Stałe kolory</string>
+    <string name="m_anim">Animacja</string>
+    <string name="m_hyper">Synchronizacja z muzyką (HyperOS)</string>
+    <string name="m_klee">Synchronizacja z muzyką (bas)</string>
+    <string name="cat_colors">Kolory</string>
+    <string name="preset">Ustawienie wstępne</string>
+    <string name="p_custom">Własne</string>
+    <string name="p_rainbow">Tęcza</string>
+    <string name="p_four">Cztery kolory</string>
+    <string name="p_mirror">Lustro</string>
+    <string name="corners">Kolory narożników</string>
+    <string name="c_tl">Lewy górny</string>
+    <string name="c_tr">Prawy górny</string>
+    <string name="c_br">Prawy dolny</string>
+    <string name="c_bl">Lewy dolny</string>
+    <string name="cat_anim">Animacja</string>
+    <string name="anim">Styl animacji</string>
+    <string name="accent">Kolor animacji</string>
+    <string name="a0">Kometa</string>
+    <string name="a1">Obrót tęczy</string>
+    <string name="a2">Oddech</string>
+    <string name="a3">Policja</string>
+    <string name="a4">Ładowanie</string>
+    <string name="a5">Bicie serca</string>
+    <string name="a6">Przepływ kolorów</string>
+    <string name="brightness">Jasność</string>
+    <string name="hue">Odcień</string>
+    <string name="sat">Nasycenie</string>
+    <string name="mic">Synchronizacja z muzyką wymaga dostępu do dźwięku. Odczytywana jest tylko głośność, nic nie jest nagrywane.</string>
+    <string name="notif_ch">Efekty świetlne</string>
+    <string name="notif_text">Światła pierścienia aparatu są włączone</string>
+    <string name="notif_stop">Wyłącz</string>
+    <string name="footer">Pierścień aparatu POCO X8 Pro · 4 diody</string>
+    <string name="no_service">Usługa diod jest niedostępna</string>
+    <string name="no_hyper">Tryb HyperOS niedostępny, używany jest tryb basu</string>
+    <string name="m_music">Muzyka</string>
+    <string name="desc">Podświetla cztery narożniki pierścienia aparatu Twoimi kolorami, animacją lub w rytm muzyki.</string>
+    <string name="qs_add">Dodaj do szybkiego panelu</string>
+    <string name="qs_sum">Dotknij, aby włączyć lub wyłączyć światło, przytrzymaj, aby wybrać tryb i kolor</string>
+    <string name="qs_added">Już w szybkim panelu</string>
+    <string name="hyper_sum">Oryginalne światło muzyczne Xiaomi</string>
+    <string name="bass_sum">Czerwony przy basie, niebieski przy reszcie</string>
+</resources>

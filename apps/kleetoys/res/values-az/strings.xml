@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- tools/gen_strings.py uretir; elle duzenleme -->
+<resources>
+    <string name="title">Kamera halqası LED</string>
+    <string name="summary">Rənglər, animasiyalar, musiqi sinxronu</string>
+    <string name="on">Aktiv</string>
+    <string name="off">Deaktiv</string>
+    <string name="cat_effect">Effekt</string>
+    <string name="mode">İşıq rejimi</string>
+    <string name="m_static">Sabit rənglər</string>
+    <string name="m_anim">Animasiya</string>
+    <string name="m_hyper">Musiqi sinxronu (HyperOS)</string>
+    <string name="m_klee">Musiqi sinxronu (bas)</string>
+    <string name="cat_colors">Rənglər</string>
+    <string name="preset">Hazır ayar</string>
+    <string name="p_custom">Fərdi</string>
+    <string name="p_rainbow">Göy qurşağı</string>
+    <string name="p_four">Dörd rəng</string>
+    <string name="p_mirror">Güzgü</string>
+    <string name="corners">Künc rəngləri</string>
+    <string name="c_tl">Yuxarı sol</string>
+    <string name="c_tr">Yuxarı sağ</string>
+    <string name="c_br">Aşağı sağ</string>
+    <string name="c_bl">Aşağı sol</string>
+    <string name="cat_anim">Animasiya</string>
+    <string name="anim">Animasiya üslubu</string>
+    <string name="accent">Animasiya rəngi</string>
+    <string name="a0">Quyruqlu ulduz</string>
+    <string name="a1">Göy qurşağı fırlanması</string>
+    <string name="a2">Nəfəs</string>
+    <string name="a3">Polis</string>
+    <string name="a4">Şarj</string>
+    <string name="a5">Ürək döyüntüsü</string>
+    <string name="a6">Rəng axını</string>
+    <string name="brightness">Parlaqlıq</string>
+    <string name="hue">Rəng tonu</string>
+    <string name="sat">Doyğunluq</string>
+    <string name="mic">Musiqi sinxronu üçün səs icazəsi lazımdır. Yalnız səs səviyyəsi oxunur, heç nə yazılmır.</string>
+    <string name="notif_ch">İşıq effektləri</string>
+    <string name="notif_text">Kamera halqası işıqları yanır</string>
+    <string name="notif_stop">Söndür</string>
+    <string name="footer">POCO X8 Pro kamera halqası · 4 LED</string>
+    <string name="no_service">LED xidmətinə çatmaq olmur</string>
+    <string name="no_hyper">HyperOS rejimi yoxdur, bas rejimi istifadə olunur</string>
+    <string name="m_music">Musiqi</string>
+    <string name="desc">Kamera halqasının dörd küncünü rənglərinizlə, animasiyalarla və ya səslənən musiqi ilə işıqlandırır.</string>
+    <string name="qs_add">Sürətli panelə əlavə et</string>
+    <string name="qs_sum">Toxunanda işıq yanır və ya sönür, basıb saxlayanda rejimlər və rənglər çıxır</string>
+    <string name="qs_added">Artıq sürətli paneldədir</string>
+    <string name="hyper_sum">Xiaomi-nin orijinal musiqi işığı</string>
+    <string name="bass_sum">Basda qırmızı, digər səslərdə mavi</string>
+</resources>

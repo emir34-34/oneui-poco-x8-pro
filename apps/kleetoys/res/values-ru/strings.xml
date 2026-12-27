@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- tools/gen_strings.py uretir; elle duzenleme -->
+<resources>
+    <string name="title">Подсветка кольца камеры</string>
+    <string name="summary">Цвета, анимации, синхронизация с музыкой</string>
+    <string name="on">Вкл.</string>
+    <string name="off">Выкл.</string>
+    <string name="cat_effect">Эффект</string>
+    <string name="mode">Режим подсветки</string>
+    <string name="m_static">Статичные цвета</string>
+    <string name="m_anim">Анимация</string>
+    <string name="m_hyper">Синхронизация с музыкой (HyperOS)</string>
+    <string name="m_klee">Синхронизация с музыкой (басы)</string>
+    <string name="cat_colors">Цвета</string>
+    <string name="preset">Набор</string>
+    <string name="p_custom">Свой</string>
+    <string name="p_rainbow">Радуга</string>
+    <string name="p_four">Четыре цвета</string>
+    <string name="p_mirror">Зеркало</string>
+    <string name="corners">Цвета углов</string>
+    <string name="c_tl">Вверху слева</string>
+    <string name="c_tr">Вверху справа</string>
+    <string name="c_br">Внизу справа</string>
+    <string name="c_bl">Внизу слева</string>
+    <string name="cat_anim">Анимация</string>
+    <string name="anim">Стиль анимации</string>
+    <string name="accent">Цвет анимации</string>
+    <string name="a0">Комета</string>
+    <string name="a1">Вращение радуги</string>
+    <string name="a2">Дыхание</string>
+    <string name="a3">Полиция</string>
+    <string name="a4">Зарядка</string>
+    <string name="a5">Сердцебиение</string>
+    <string name="a6">Поток цвета</string>
+    <string name="brightness">Яркость</string>
+    <string name="hue">Оттенок</string>
+    <string name="sat">Насыщенность</string>
+    <string name="mic">Для синхронизации с музыкой нужен доступ к аудио. Считывается только громкость, ничего не записывается.</string>
+    <string name="notif_ch">Световые эффекты</string>
+    <string name="notif_text">Подсветка кольца камеры включена</string>
+    <string name="notif_stop">Выключить</string>
+    <string name="footer">Кольцо камеры POCO X8 Pro · 4 светодиода</string>
+    <string name="no_service">Служба подсветки недоступна</string>
+    <string name="no_hyper">Режим HyperOS недоступен, используется режим басов</string>
+    <string name="m_music">Музыка</string>
+    <string name="desc">Подсвечивает четыре угла кольца камеры вашими цветами, анимацией или в такт музыке.</string>
+    <string name="qs_add">Добавить на панель быстрого доступа</string>
+    <string name="qs_sum">Нажмите, чтобы включить или выключить свет, удерживайте для выбора режима и цвета</string>
+    <string name="qs_added">Уже на панели быстрого доступа</string>
+    <string name="hyper_sum">Оригинальная музыкальная подсветка Xiaomi</string>
+    <string name="bass_sum">Красный на басах, синий на остальном</string>
+</resources>

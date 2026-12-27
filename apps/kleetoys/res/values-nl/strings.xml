@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- tools/gen_strings.py uretir; elle duzenleme -->
+<resources>
+    <string name="title">Cameraring-led</string>
+    <string name="summary">Kleuren, animaties, muzieksynchronisatie</string>
+    <string name="on">Aan</string>
+    <string name="off">Uit</string>
+    <string name="cat_effect">Effect</string>
+    <string name="mode">Lichtmodus</string>
+    <string name="m_static">Vaste kleuren</string>
+    <string name="m_anim">Animatie</string>
+    <string name="m_hyper">Muzieksync (HyperOS)</string>
+    <string name="m_klee">Muzieksync (bas)</string>
+    <string name="cat_colors">Kleuren</string>
+    <string name="preset">Voorinstelling</string>
+    <string name="p_custom">Aangepast</string>
+    <string name="p_rainbow">Regenboog</string>
+    <string name="p_four">Vier kleuren</string>
+    <string name="p_mirror">Spiegel</string>
+    <string name="corners">Hoekkleuren</string>
+    <string name="c_tl">Linksboven</string>
+    <string name="c_tr">Rechtsboven</string>
+    <string name="c_br">Rechtsonder</string>
+    <string name="c_bl">Linksonder</string>
+    <string name="cat_anim">Animatie</string>
+    <string name="anim">Animatiestijl</string>
+    <string name="accent">Animatiekleur</string>
+    <string name="a0">Komeet</string>
+    <string name="a1">Draaiende regenboog</string>
+    <string name="a2">Ademen</string>
+    <string name="a3">Politie</string>
+    <string name="a4">Opladen</string>
+    <string name="a5">Hartslag</string>
+    <string name="a6">Kleurstroom</string>
+    <string name="brightness">Helderheid</string>
+    <string name="hue">Tint</string>
+    <string name="sat">Verzadiging</string>
+    <string name="mic">Muzieksynchronisatie heeft audiotoegang nodig. Alleen het volume wordt gelezen, er wordt niets opgenomen.</string>
+    <string name="notif_ch">Lichteffecten</string>
+    <string name="notif_text">Cameraringlampjes zijn aan</string>
+    <string name="notif_stop">Uitzetten</string>
+    <string name="footer">POCO X8 Pro cameraring · 4 leds</string>
+    <string name="no_service">Led-service niet beschikbaar</string>
+    <string name="no_hyper">HyperOS-modus niet beschikbaar, basmodus wordt gebruikt</string>
+    <string name="m_music">Muziek</string>
+    <string name="desc">Verlicht de vier hoeken van de cameraring met je kleuren, animaties of de muziek die speelt.</string>
+    <string name="qs_add">Toevoegen aan snelpaneel</string>
+    <string name="qs_sum">Tik om het licht aan of uit te zetten, houd vast voor modi en kleuren</string>
+    <string name="qs_added">Staat al in het snelpaneel</string>
+    <string name="hyper_sum">Het originele muzieklicht van Xiaomi</string>
+    <string name="bass_sum">Rood bij bas, blauw bij de rest</string>
+</resources>

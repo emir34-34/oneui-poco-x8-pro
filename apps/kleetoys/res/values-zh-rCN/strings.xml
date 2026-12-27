@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- tools/gen_strings.py uretir; elle duzenleme -->
+<resources>
+    <string name="title">相机环 LED</string>
+    <string name="summary">颜色、动画、音乐同步</string>
+    <string name="on">开</string>
+    <string name="off">关</string>
+    <string name="cat_effect">效果</string>
+    <string name="mode">灯光模式</string>
+    <string name="m_static">固定颜色</string>
+    <string name="m_anim">动画</string>
+    <string name="m_hyper">音乐同步 (HyperOS)</string>
+    <string name="m_klee">音乐同步 (低音)</string>
+    <string name="cat_colors">颜色</string>
+    <string name="preset">预设</string>
+    <string name="p_custom">自定义</string>
+    <string name="p_rainbow">彩虹</string>
+    <string name="p_four">四色</string>
+    <string name="p_mirror">镜像</string>
+    <string name="corners">角落颜色</string>
+    <string name="c_tl">左上</string>
+    <string name="c_tr">右上</string>
+    <string name="c_br">右下</string>
+    <string name="c_bl">左下</string>
+    <string name="cat_anim">动画</string>
+    <string name="anim">动画样式</string>
+    <string name="accent">动画颜色</string>
+    <string name="a0">彗星</string>
+    <string name="a1">彩虹旋转</string>
+    <string name="a2">呼吸</string>
+    <string name="a3">警灯</string>
+    <string name="a4">充电</string>
+    <string name="a5">心跳</string>
+    <string name="a6">色彩流动</string>
+    <string name="brightness">亮度</string>
+    <string name="hue">色相</string>
+    <string name="sat">饱和度</string>
+    <string name="mic">音乐同步需要音频权限。仅读取音量，不会录音。</string>
+    <string name="notif_ch">灯光效果</string>
+    <string name="notif_text">相机环灯已开启</string>
+    <string name="notif_stop">关闭</string>
+    <string name="footer">POCO X8 Pro 相机环 · 4 个 LED</string>
+    <string name="no_service">LED 服务不可用</string>
+    <string name="no_hyper">HyperOS 模式不可用，已改用低音模式</string>
+    <string name="m_music">音乐</string>
+    <string name="desc">用您的颜色、动画或正在播放的音乐点亮相机环的四个角。</string>
+    <string name="qs_add">添加到快捷面板</string>
+    <string name="qs_sum">点按可开关灯光，长按可选择模式和颜色</string>
+    <string name="qs_added">已在快捷面板中</string>
+    <string name="hyper_sum">小米原版音乐灯效</string>
+    <string name="bass_sum">低音为红色，其余为蓝色</string>
+</resources>

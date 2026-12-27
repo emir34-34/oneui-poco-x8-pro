@@ -1,4 +1,7 @@
-# One UI 9 on klee — notes (2026-11-08 → 2026-11-17)
+# One UI 9 on klee — notes (2026-11-08 → 2026-12-28)
+
+> The current build is **o9-68**, a normal install. See [Since o9-65](#since-o9-65-o9-67-and-o9-68) for the newest
+> part; the status table and the DSU test loop below describe older builds and are kept for history.
 
 Developed as a **DSU** image (the installed ROM is never touched). Since 2026-11-16 it also runs
 as a **normal install** in place of Infinity X on slot B, with SELinux Enforcing:
@@ -189,3 +192,41 @@ forth to frame numbers (`newMotionAnimator 1206 700 1500`). Re-encoded videos mu
 **all-intra** (x265 `keyint=1`) and keep the **original frame rate and frame count** (S24U:
 120 fps, 2953 frames). Videos encoded with a 60–90 frame GOP stuttered badly; all-intra at
 1272×2756 Main10 CRF 22 (~85–95 MB each) plays smoothly.
+
+## Since o9-65 (o9-67 and o9-68)
+
+### Development tools removed (o9-68)
+The root command runner, forced ADB, the module loader and the permissive `oneuidbg` and `kernel` domains
+are gone; `ro.adb.secure=1`, `ro.debuggable=0`. The parts the phone needs moved to `port/klee_port.sh`, which
+runs in its own enforcing domain and reads nothing from a writable directory: patched RIL libraries, Dolby and
+audio configuration, Bluetooth, fingerprint position, SIM type.
+Still permissive: `hal_face_default` and the vendor's own `mtk_hal_camera`.
+
+### USB (o9-68)
+Removing the tools exposed two problems the old debug script had been hiding:
+- Samsung's default USB mode `sec_charging` (0x40000) is unknown to the Xiaomi gadget HAL, which answers
+  "Combination not supported" and turns USB off. `tools/patch_services_usb.py` changes the default to MTP and
+  strips the bit from requests to the HAL.
+- With USB debugging on, nothing started `adbd` at boot, so the HAL waited for its endpoints and gave up.
+  `port/klee_uyum.rc` starts it when `persist.sys.usb.config` contains `adb`.
+
+The installer's "USB debugging: on" choice writes two 4K blocks inside `super` (`tools/make_adb_patch.sh`).
+
+### Bluetooth after boot (o9-68)
+`Bluetooth.apk` is bound inside zygote's mount namespace. `pidof zygote64` can also return a child that is
+being forked at that moment, so the script picks the one whose parent is init and tries up to five times.
+
+### Hardware keys and Play Integrity
+With vbmeta flags 3 the bootloader does not read the other vbmeta images, so the boot and vendor patch dates
+stay 0 and Google refuses to issue keys (`boot_patch_level '0' should be in the format YYYYMMDD`).
+`tools/make_vbmeta.sh` adds the two real dates to vbmeta. BASIC passes; no leaked keybox is used. Write this
+vbmeta without `--disable-verity --disable-verification`, and do not go back to one without the dates:
+the encryption keys are upgraded to the new date and the data may become unreadable.
+
+### Small updates
+`apps/kleeupdater` checks a signed manifest. The root daemon verifies signature and hash when downloading and
+again at every boot, then mounts the update as a read-only overlay. Nothing is written to a partition, and an
+update that does not finish booting is removed.
+
+### SELinux denials
+Samsung sets `ro.logd.auditd=false`, so denials are only in `dmesg`, not in logcat.

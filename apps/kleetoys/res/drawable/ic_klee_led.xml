@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Samsung Ayarlar ana sayfa simgesi bicimi (sec_ic_settings_*): 26dp renkli daire + 18dp beyaz glif -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#ff8a24" />
+            <size android:width="26dp" android:height="26dp" />
+        </shape>
+    </item>
+    <item android:gravity="center" android:drawable="@drawable/ic_klee_led_glyph" />
+</layer-list>

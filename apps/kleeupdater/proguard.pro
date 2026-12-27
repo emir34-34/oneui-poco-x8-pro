@@ -1,0 +1,5 @@
+-dontwarn com.google.mlkit.**
+-dontwarn com.google.android.gms.**
+-dontwarn androidx.camera.**
+-dontwarn com.google.zxing.**
+-dontwarn javax.annotation.Nullable

@@ -9,7 +9,7 @@ import java.io.InputStream;
 /** Tum efektleri calistiran tek is parcacigi. Kose sirasi saat yonu: 0 ust sol, 1 ust sag, 2 alt sag, 3 alt sol. */
 final class Engine {
     static final int OFF = 0, STATIC = 1, ANIM = 2, MUSIC_HYPER = 3, MUSIC_KLEE = 4;
-    static final String[] ANIMS = {"Kuyruklu yıldız", "Gökkuşağı dönüşü", "Nefes", "Polis", "Şarj", "Kalp atışı", "Renk akışı"};
+    static final int ANIMS = 7;
 
     final LedOut led;
     private final Context ctx;
@@ -17,7 +17,6 @@ final class Engine {
     private volatile int mode = OFF, anim;
     volatile int[] colors = {0xff0000, 0x0000ff, 0x00ff00, 0xffff00};
     volatile int accent = 0x00ffff;
-    volatile String status = "";
 
     Engine(Context c) { ctx = c; led = new LedOut(c); }
 
@@ -33,7 +32,7 @@ final class Engine {
         mode = m; anim = a;
         if (th != null) { th.interrupt(); try { th.join(500); } catch (InterruptedException ignored) { } }
         th = null;
-        if (m == OFF) { led.off(); status = "Kapalı"; return; }
+        if (m == OFF) { led.off(); return; }
         final int my = m;
         th = new Thread(() -> {
             try {
@@ -41,7 +40,7 @@ final class Engine {
                 else if (my == ANIM) runAnim(a);
                 else runMusic(my == MUSIC_HYPER);
             } catch (InterruptedException ignored) {
-            } catch (Throwable t) { status = "Hata: " + t.getMessage(); }
+            } catch (Throwable t) { android.util.Log.e("klee-led", "efekt durdu", t); }
         }, "klee-led");
         th.start();
     }
@@ -50,7 +49,6 @@ final class Engine {
     private static void nap(long ms) throws InterruptedException { Thread.sleep(ms); }
 
     private void runStatic() throws InterruptedException {
-        status = "Sabit renk";
         while (alive()) { led.set(colors); nap(250); }
     }
 
@@ -65,63 +63,64 @@ final class Engine {
     static int hsv(float h, float s, float v) { return android.graphics.Color.HSVToColor(new float[]{h, s, v}) & 0xffffff; }
 
     private void runAnim(int a) throws InterruptedException {
-        status = ANIMS[a];
         long t0 = System.currentTimeMillis();
         int[] f = new int[4];
         while (alive()) {
-            float t = (System.currentTimeMillis() - t0) / 1000f;
-            switch (a) {
-                case 0: { // kuyruklu yildiz: saat yonunde, arkasinda sonen iz
-                    float p = (t * 1.6f) % 4f;
-                    for (int i = 0; i < 4; i++) {
-                        float d = (p - i + 4f) % 4f;           // basin arkasindaki mesafe
-                        f[i] = dim(accent, d < 1f ? 1f : (float) Math.pow(0.25, d));
-                    }
-                    break;
-                }
-                case 1: { // gokkusagi donusu: renk tekerlegi yumusakca doner
-                    for (int i = 0; i < 4; i++) f[i] = hsv((t * 90f + i * 90f) % 360f, 1f, 1f);
-                    break;
-                }
-                case 2: { // nefes
-                    float v = (float) (0.5 - 0.5 * Math.cos(t * 2 * Math.PI / 3.2));
-                    for (int i = 0; i < 4; i++) f[i] = dim(accent, v * v);
-                    break;
-                }
-                case 3: { // polis: sol kirmizi / sag mavi uclu cakar
-                    float c = t % 0.72f; boolean left = c < 0.36f; float k = (c % 0.36f) % 0.12f;
-                    boolean on = k < 0.06f;
-                    f[0] = f[3] = (left && on) ? 0xff0000 : 0;
-                    f[1] = f[2] = (!left && on) ? 0x0000ff : 0;
-                    break;
-                }
-                case 4: { // sarj: koseler sirayla dolar, sonra 3 kez yanip soner
-                    float c = t % 3.6f;
-                    if (c < 2.4f) { int n = (int) (c / 0.6f) + 1; for (int i = 0; i < 4; i++) f[i] = i < n ? 0x00ff00 : 0; }
-                    else { boolean on = ((int) ((c - 2.4f) / 0.2f)) % 2 == 1; for (int i = 0; i < 4; i++) f[i] = on ? 0x00ff00 : 0; }
-                    break;
-                }
-                case 5: { // kalp atisi: cift vurus
-                    float c = t % 1.2f;
-                    float v = c < 0.1f ? 1f : c < 0.22f ? 0f : c < 0.32f ? 1f : Math.max(0f, 1f - (c - 0.32f) * 4f) * 0.25f;
-                    for (int i = 0; i < 4; i++) f[i] = dim(0xff0000, v);
-                    break;
-                }
-                default: { // renk akisi: tum halka ayni renk, yavas gokkusagi
-                    int c = hsv((t * 30f) % 360f, 1f, 1f);
-                    for (int i = 0; i < 4; i++) f[i] = c;
-                }
-            }
+            frame(a, (System.currentTimeMillis() - t0) / 1000f, accent, f);
             led.set(f);
             nap(30);
+        }
+    }
+
+    /** Animasyonun t. saniyedeki karesi; sayfadaki onizleme de ayni kareyi cizer. */
+    static void frame(int a, float t, int accent, int[] f) {
+        switch (a) {
+            case 0: { // kuyruklu yildiz: saat yonunde, arkasinda sonen iz
+                float p = (t * 1.6f) % 4f;
+                for (int i = 0; i < 4; i++) {
+                    float d = (p - i + 4f) % 4f;           // basin arkasindaki mesafe
+                    f[i] = dim(accent, d < 1f ? 1f : (float) Math.pow(0.25, d));
+                }
+                break;
+            }
+            case 1: { // gokkusagi donusu: renk tekerlegi yumusakca doner
+                for (int i = 0; i < 4; i++) f[i] = hsv((t * 90f + i * 90f) % 360f, 1f, 1f);
+                break;
+            }
+            case 2: { // nefes
+                float v = (float) (0.5 - 0.5 * Math.cos(t * 2 * Math.PI / 3.2));
+                for (int i = 0; i < 4; i++) f[i] = dim(accent, v * v);
+                break;
+            }
+            case 3: { // polis: sol kirmizi / sag mavi uclu cakar
+                float c = t % 0.72f; boolean left = c < 0.36f; float k = (c % 0.36f) % 0.12f;
+                boolean on = k < 0.06f;
+                f[0] = f[3] = (left && on) ? 0xff0000 : 0;
+                f[1] = f[2] = (!left && on) ? 0x0000ff : 0;
+                break;
+            }
+            case 4: { // sarj: koseler sirayla dolar, sonra 3 kez yanip soner
+                float c = t % 3.6f;
+                if (c < 2.4f) { int n = (int) (c / 0.6f) + 1; for (int i = 0; i < 4; i++) f[i] = i < n ? 0x00ff00 : 0; }
+                else { boolean on = ((int) ((c - 2.4f) / 0.2f)) % 2 == 1; for (int i = 0; i < 4; i++) f[i] = on ? 0x00ff00 : 0; }
+                break;
+            }
+            case 5: { // kalp atisi: cift vurus
+                float c = t % 1.2f;
+                float v = c < 0.1f ? 1f : c < 0.22f ? 0f : c < 0.32f ? 1f : Math.max(0f, 1f - (c - 0.32f) * 4f) * 0.25f;
+                for (int i = 0; i < 4; i++) f[i] = dim(0xff0000, v);
+                break;
+            }
+            default: { // renk akisi: tum halka ayni renk, yavas gokkusagi
+                int c = hsv((t * 30f) % 360f, 1f, 1f);
+                for (int i = 0; i < 4; i++) f[i] = c;
+            }
         }
     }
 
     // ---------------- Muzik ----------------
     private void runMusic(boolean hyper) throws InterruptedException {
         boolean xi = hyper && initHyper();
-        if (hyper && !xi) status = "HyperOS modu yok, Klee moduna geçildi";
-        else status = xi ? "Müzik: HyperOS" : "Müzik: Klee";
         Visualizer v = null;
         try {
             v = new Visualizer(0);

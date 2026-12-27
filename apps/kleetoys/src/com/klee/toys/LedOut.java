@@ -20,10 +20,13 @@ final class LedOut {
     private int lines;
     private long nextTry;
     volatile float brightness = 1f;
+    /** LED'e giden son kare (parlaklik uygulanmadan); sayfadaki onizleme okur. */
+    volatile int[] shown = new int[4];
 
     LedOut(Context c) { file = new File(c.getFilesDir(), "led.cmd"); }
 
     synchronized void set(int[] rgb) {
+        shown = rgb.clone();
         StringBuilder sb = new StringBuilder("q");
         for (int i = 0; i < 4; i++) sb.append(' ').append(String.format("%06x", scale(rgb[i]) & 0xffffff));
         write(sb.toString());
@@ -31,10 +34,7 @@ final class LedOut {
 
     void all(int rgb) { set(new int[]{rgb, rgb, rgb, rgb}); }
 
-    synchronized void off() { write("off"); }
-
-    /** Servis yasiyor mu (arayuzde gostermek icin). */
-    synchronized String transport() { return out == null ? "bağlı değil" : fileMode ? "dosya (geliştirme)" : "kleeledd"; }
+    synchronized void off() { shown = new int[4]; write("off"); }
 
     private int scale(int c) {
         float b = brightness;

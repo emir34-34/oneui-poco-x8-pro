@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="klee_text">#fffafaff</color>
+    <color name="klee_text2">#ff98989d</color>
+    <color name="klee_accent">#ff3e8aff</color>
+    <color name="klee_chip">#1fffffff</color>
+    <color name="klee_ring">#ff6ba5ff</color>
+    <color name="klee_dot_edge">#33ffffff</color>
+    <color name="art_from">#ff2a2b36</color>
+    <color name="art_to">#ff1d1f2a</color>
+    <color name="art_edge">#ff6a6f7a</color>
+    <color name="art_body1">#ff3c404a</color>
+    <color name="art_body2">#ff24272e</color>
+    <color name="art_island">#ff30343c</color>
+</resources>

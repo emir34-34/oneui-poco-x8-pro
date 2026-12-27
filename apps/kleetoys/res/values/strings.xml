@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- tools/gen_strings.py uretir; elle duzenleme -->
+<resources>
+    <string name="title">Camera ring LED</string>
+    <string name="summary">Colours, animations, music sync</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="cat_effect">Effect</string>
+    <string name="mode">Light mode</string>
+    <string name="m_static">Static colours</string>
+    <string name="m_anim">Animation</string>
+    <string name="m_hyper">Music sync (HyperOS)</string>
+    <string name="m_klee">Music sync (bass)</string>
+    <string name="cat_colors">Colours</string>
+    <string name="preset">Preset</string>
+    <string name="p_custom">Custom</string>
+    <string name="p_rainbow">Rainbow</string>
+    <string name="p_four">Four colours</string>
+    <string name="p_mirror">Mirror</string>
+    <string name="corners">Corner colours</string>
+    <string name="c_tl">Top left</string>
+    <string name="c_tr">Top right</string>
+    <string name="c_br">Bottom right</string>
+    <string name="c_bl">Bottom left</string>
+    <string name="cat_anim">Animation</string>
+    <string name="anim">Animation style</string>
+    <string name="accent">Animation colour</string>
+    <string name="a0">Comet</string>
+    <string name="a1">Rainbow spin</string>
+    <string name="a2">Breathing</string>
+    <string name="a3">Police</string>
+    <string name="a4">Charging</string>
+    <string name="a5">Heartbeat</string>
+    <string name="a6">Colour flow</string>
+    <string name="brightness">Brightness</string>
+    <string name="hue">Hue</string>
+    <string name="sat">Saturation</string>
+    <string name="mic">Music sync needs audio access. Only the volume level is read, nothing is recorded.</string>
+    <string name="notif_ch">Light effects</string>
+    <string name="notif_text">Camera ring lights are on</string>
+    <string name="notif_stop">Turn off</string>
+    <string name="footer">POCO X8 Pro camera ring · 4 LEDs</string>
+    <string name="no_service">LED service is not available</string>
+    <string name="no_hyper">HyperOS mode is not available, using bass mode</string>
+    <string name="m_music">Music</string>
+    <string name="desc">Lights up the four corners of the camera ring with your colours, animations or the music that is playing.</string>
+    <string name="qs_add">Add to quick panel</string>
+    <string name="qs_sum">Tap the button to turn the lights on or off, touch and hold it for modes and colours</string>
+    <string name="qs_added">Already in the quick panel</string>
+    <string name="hyper_sum">The original Xiaomi music light</string>
+    <string name="bass_sum">Red on bass, blue on the rest</string>
+</resources>

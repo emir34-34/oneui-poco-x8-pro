@@ -1,0 +1,8 @@
+# klee (o9-60): Xiaomi yuz tanima HAL'i (dash odm'undan). Overlay'leri /system/bin/klee_port.sh boot kurar.
+on post-fs-data
+    mkdir /data/vendor/face 0775 system system
+
+service vendor.klee_miface /odm/bin/hw/mifaced
+    class hal
+    user system
+    group system camera

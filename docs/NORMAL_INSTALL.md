@@ -1,7 +1,14 @@
 # Normal install (slot B, in place of Infinity X) — 2026-11-17
 
-Status: **working**, the author's daily phone 2026-11-16 → 2026-11-20 (o9-63 → o9-65); o9-65 released as a public test build.
-SELinux is **Enforcing**. DSU is still used for trying new images first.
+Status: **working.** The current public build is **o9-68**; install it with the scripts in
+[`release/`](../release/), which use the active slot. The sections below describe how the first normal installs
+(o9-63 to o9-65, slot B) were built and are kept for reference. SELinux is **Enforcing**.
+
+## What changed in o9-68
+- Clean install with root tested from start to finish on slot A (2026-12-27), setup wizard included.
+- vbmeta carries the boot and vendor patch dates and is written **without** `--disable-verity --disable-verification`.
+- The PIN workarounds that only DSU needed (o9-30, o9-31) are no longer in the image.
+- No development tools, ADB asks for permission, root is a choice in the installer.
 
 ## Layout
 One `super.img` built with `lpmake` (`tools/build_normal_super.sh work/o9-N`):
@@ -46,15 +53,12 @@ Reboot → unlock with the PIN/pattern → reboot again → unlock. Passed on o9
 `release/` scripts, package built in `work/release_o9-65`:
 - `super.img` = the installed o9-65 (slot B names). For slot A the script also flashes
   `super_slot_a_meta.img`: lpmake output for `_a` and `_b` differs only in the first MiB, so a
-  sparse image with that MiB as RAW and the rest DONT_CARE switches the metadata. Slot A untested.
+  sparse image with that MiB as RAW and the rest DONT_CARE switches the metadata. Slot A was untested then; o9-68 runs on it.
 - boot, vendor_boot, dtbo and firmware (apusys … vcp) are the ones o9-65 was tested with;
   init_boot and vbmeta* are stock from the Infinity X 4.1 payload.
 - Writes only the active slot, no `set_active`, no preloader/lk/IMEI partitions.
 
 ## Still open
-- The DSU-only PIN workarounds o9-30 / o9-31 are still in the image. In a normal install the
-  gatekeeper TA does not need them and they weaken PIN-bound keys; removing them needs a separate
-  test with a backup.
 - vold is still killed during shutdown, so `/data` is shut down with an F2FS full sync instead of
   a clean unmount. No data loss seen.
 - Works only on the Infinity X vendor it was built against. No Samsung or Xiaomi files here.

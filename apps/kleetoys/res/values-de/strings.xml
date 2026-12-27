@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- tools/gen_strings.py uretir; elle duzenleme -->
+<resources>
+    <string name="title">Kameraring-LED</string>
+    <string name="summary">Farben, Animationen, Musiksynchronisierung</string>
+    <string name="on">Ein</string>
+    <string name="off">Aus</string>
+    <string name="cat_effect">Effekt</string>
+    <string name="mode">Lichtmodus</string>
+    <string name="m_static">Feste Farben</string>
+    <string name="m_anim">Animation</string>
+    <string name="m_hyper">Musiksync (HyperOS)</string>
+    <string name="m_klee">Musiksync (Bass)</string>
+    <string name="cat_colors">Farben</string>
+    <string name="preset">Voreinstellung</string>
+    <string name="p_custom">Benutzerdefiniert</string>
+    <string name="p_rainbow">Regenbogen</string>
+    <string name="p_four">Vier Farben</string>
+    <string name="p_mirror">Spiegel</string>
+    <string name="corners">Eckfarben</string>
+    <string name="c_tl">Oben links</string>
+    <string name="c_tr">Oben rechts</string>
+    <string name="c_br">Unten rechts</string>
+    <string name="c_bl">Unten links</string>
+    <string name="cat_anim">Animation</string>
+    <string name="anim">Animationsstil</string>
+    <string name="accent">Animationsfarbe</string>
+    <string name="a0">Komet</string>
+    <string name="a1">Regenbogenkreis</string>
+    <string name="a2">Atmen</string>
+    <string name="a3">Polizei</string>
+    <string name="a4">Laden</string>
+    <string name="a5">Herzschlag</string>
+    <string name="a6">Farbfluss</string>
+    <string name="brightness">Helligkeit</string>
+    <string name="hue">Farbton</string>
+    <string name="sat">Sättigung</string>
+    <string name="mic">Für die Musiksynchronisierung ist Audiozugriff nötig. Nur die Lautstärke wird gelesen, nichts wird aufgenommen.</string>
+    <string name="notif_ch">Lichteffekte</string>
+    <string name="notif_text">Kameraring-Lichter sind an</string>
+    <string name="notif_stop">Ausschalten</string>
+    <string name="footer">POCO X8 Pro Kameraring · 4 LEDs</string>
+    <string name="no_service">LED-Dienst nicht verfügbar</string>
+    <string name="no_hyper">HyperOS-Modus nicht verfügbar, Bassmodus wird verwendet</string>
+    <string name="m_music">Musik</string>
+    <string name="desc">Beleuchtet die vier Ecken des Kamerarings mit deinen Farben, Animationen oder der laufenden Musik.</string>
+    <string name="qs_add">Zum Schnellpanel hinzufügen</string>
+    <string name="qs_sum">Tippen schaltet das Licht ein oder aus, Halten zeigt Modi und Farben</string>
+    <string name="qs_added">Bereits im Schnellpanel</string>
+    <string name="hyper_sum">Das originale Xiaomi-Musiklicht</string>
+    <string name="bass_sum">Rot bei Bass, sonst Blau</string>
+</resources>

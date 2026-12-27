@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dev.oneuiproject.oneui.layout.ToolbarLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="match_parent" app:title="@string/title" app:expandable="true" app:expanded="false">
+  <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="10dp" android:paddingBottom="32dp">
+      <dev.oneuiproject.oneui.widget.RoundedLinearLayout style="@style/Card" android:paddingHorizontal="24dp" android:paddingTop="32dp" android:paddingBottom="24dp" android:gravity="center_horizontal">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="One UI 9" android:textSize="15sp" android:textColor="@color/text2" />
+        <TextView android:id="@+id/version" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="38sp" android:fontFamily="sec" android:textFontWeight="700" android:textColor="@color/text" />
+        <TextView android:id="@+id/state" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:gravity="center" android:textSize="18sp" android:fontFamily="sec" android:textFontWeight="600" android:textColor="@color/text" android:accessibilityLiveRegion="polite" />
+        <TextView android:id="@+id/detail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:gravity="center" android:textSize="14sp" android:textColor="@color/text2" />
+        <androidx.appcompat.widget.SeslProgressBar android:id="@+id/progress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:max="100" android:visibility="gone" />
+        <Button android:id="@+id/main" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="22dp" android:background="@drawable/btn_main" android:textAllCaps="false" android:textSize="16sp" android:textColor="#ffffffff" android:stateListAnimator="@null" />
+        <Button android:id="@+id/second" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="10dp" android:background="@drawable/btn_soft" android:textAllCaps="false" android:textSize="16sp" android:textColor="@color/text" android:stateListAnimator="@null" android:visibility="gone" />
+        <TextView android:id="@+id/last" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:textSize="13sp" android:textColor="@color/text2" />
+      </dev.oneuiproject.oneui.widget.RoundedLinearLayout>
+      <TextView android:id="@+id/warn" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="18dp" android:layout_marginTop="14dp" android:textSize="14sp" android:textColor="@color/text" android:visibility="gone" />
+      <LinearLayout android:id="@+id/notes_box" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+        <dev.oneuiproject.oneui.widget.Separator style="@style/Section" android:text="@string/notes" />
+        <dev.oneuiproject.oneui.widget.RoundedLinearLayout style="@style/Card" android:paddingHorizontal="24dp" android:paddingVertical="18dp">
+          <TextView android:id="@+id/notes" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="15sp" android:lineSpacingMultiplier="1.15" android:textColor="@color/text" />
+        </dev.oneuiproject.oneui.widget.RoundedLinearLayout>
+      </LinearLayout>
+      <dev.oneuiproject.oneui.widget.Separator style="@style/Section" />
+      <dev.oneuiproject.oneui.widget.RoundedLinearLayout style="@style/Card">
+        <dev.oneuiproject.oneui.widget.SwitchItemView android:id="@+id/auto" android:layout_width="match_parent" android:layout_height="wrap_content" app:title="@string/auto" app:summaryOn="@string/auto_sum" app:summaryOff="@string/auto_sum" app:showTopDivider="false" />
+        <dev.oneuiproject.oneui.widget.SwitchItemView android:id="@+id/wifi" android:layout_width="match_parent" android:layout_height="wrap_content" app:title="@string/wifi" app:summaryOn="@string/wifi_sum" app:summaryOff="@string/wifi_sum" app:showTopDivider="true" />
+      </dev.oneuiproject.oneui.widget.RoundedLinearLayout>
+      <LinearLayout android:id="@+id/revert_box" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+        <dev.oneuiproject.oneui.widget.Separator style="@style/Section" />
+        <dev.oneuiproject.oneui.widget.RoundedLinearLayout style="@style/Card">
+          <dev.oneuiproject.oneui.widget.CardItemView android:id="@+id/revert" android:layout_width="match_parent" android:layout_height="wrap_content" app:title="@string/revert" app:summaryMaxLines="3" app:showTopDivider="false" />
+        </dev.oneuiproject.oneui.widget.RoundedLinearLayout>
+      </LinearLayout>
+    </LinearLayout>
+  </androidx.core.widget.NestedScrollView>
+</dev.oneuiproject.oneui.layout.ToolbarLayout>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:paddingBottom="8dp">
+    <LinearLayout android:id="@+id/power" android:layout_width="match_parent" android:layout_height="58dp" android:gravity="center_vertical" android:orientation="horizontal"
+        android:paddingStart="23dp" android:paddingEnd="18dp">
+        <TextView android:id="@+id/power_text" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:textSize="16sp" android:fontFamily="sec" android:textFontWeight="700" android:textColor="@color/klee_text" />
+        <androidx.appcompat.widget.SwitchCompat android:id="@+id/power_switch" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:clickable="false" android:focusable="false" android:saveEnabled="false" />
+    </LinearLayout>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginHorizontal="17dp" android:layout_marginBottom="12dp" android:background="#33ffffff" />
+    <LinearLayout android:id="@+id/modes" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingHorizontal="17dp" />
+    <HorizontalScrollView android:id="@+id/styles_scroll" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+        android:scrollbars="none" android:clipToPadding="false" android:paddingHorizontal="17dp">
+        <LinearLayout android:id="@+id/styles" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" />
+    </HorizontalScrollView>
+    <LinearLayout android:id="@+id/colors" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal" android:paddingHorizontal="14dp" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="24dp" android:layout_marginTop="12dp"
+        android:text="@string/brightness" android:textSize="13sp" android:fontFamily="sec" android:textFontWeight="700" android:textColor="@color/klee_text" />
+    <androidx.appcompat.widget.SeslSeekBar android:id="@+id/bri" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginHorizontal="8dp" android:layout_marginTop="8dp" android:max="4" app:seslSeekBarMode="level_bar" />
+</LinearLayout>

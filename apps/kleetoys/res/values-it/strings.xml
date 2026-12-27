@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- tools/gen_strings.py uretir; elle duzenleme -->
+<resources>
+    <string name="title">LED anello fotocamera</string>
+    <string name="summary">Colori, animazioni, sincronizzazione musicale</string>
+    <string name="on">Attivo</string>
+    <string name="off">Disattivo</string>
+    <string name="cat_effect">Effetto</string>
+    <string name="mode">Modalità luce</string>
+    <string name="m_static">Colori fissi</string>
+    <string name="m_anim">Animazione</string>
+    <string name="m_hyper">Sincronizzazione musica (HyperOS)</string>
+    <string name="m_klee">Sincronizzazione musica (bassi)</string>
+    <string name="cat_colors">Colori</string>
+    <string name="preset">Preimpostazione</string>
+    <string name="p_custom">Personalizzato</string>
+    <string name="p_rainbow">Arcobaleno</string>
+    <string name="p_four">Quattro colori</string>
+    <string name="p_mirror">Specchio</string>
+    <string name="corners">Colori degli angoli</string>
+    <string name="c_tl">In alto a sinistra</string>
+    <string name="c_tr">In alto a destra</string>
+    <string name="c_br">In basso a destra</string>
+    <string name="c_bl">In basso a sinistra</string>
+    <string name="cat_anim">Animazione</string>
+    <string name="anim">Stile animazione</string>
+    <string name="accent">Colore animazione</string>
+    <string name="a0">Cometa</string>
+    <string name="a1">Arcobaleno rotante</string>
+    <string name="a2">Respiro</string>
+    <string name="a3">Polizia</string>
+    <string name="a4">Ricarica</string>
+    <string name="a5">Battito</string>
+    <string name="a6">Flusso di colore</string>
+    <string name="brightness">Luminosità</string>
+    <string name="hue">Tonalità</string>
+    <string name="sat">Saturazione</string>
+    <string name="mic">La sincronizzazione musicale richiede l\'accesso all\'audio. Viene letto solo il volume, nulla viene registrato.</string>
+    <string name="notif_ch">Effetti luminosi</string>
+    <string name="notif_text">Le luci dell\'anello fotocamera sono accese</string>
+    <string name="notif_stop">Spegni</string>
+    <string name="footer">Anello fotocamera POCO X8 Pro · 4 LED</string>
+    <string name="no_service">Servizio LED non disponibile</string>
+    <string name="no_hyper">Modalità HyperOS non disponibile, uso modalità bassi</string>
+    <string name="m_music">Musica</string>
+    <string name="desc">Illumina i quattro angoli dell\'anello fotocamera con i tuoi colori, le animazioni o la musica in riproduzione.</string>
+    <string name="qs_add">Aggiungi al pannello rapido</string>
+    <string name="qs_sum">Tocca per accendere o spegnere la luce, tieni premuto per modalità e colori</string>
+    <string name="qs_added">Già nel pannello rapido</string>
+    <string name="hyper_sum">La luce musicale originale di Xiaomi</string>
+    <string name="bass_sum">Rosso sui bassi, blu sul resto</string>
+</resources>

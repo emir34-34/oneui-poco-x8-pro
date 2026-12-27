@@ -7,7 +7,7 @@ Recommended: let an AI coding assistant (Claude Code or similar) do the install
 4. Copy everything between the lines below and paste it to the assistant.
 
 ----------------------------------------------------------------------------
-I extracted the "One UI 9 for POCO X8 Pro (klee) o9-65 TEST BUILD" package in
+I extracted the "One UI 9 for POCO X8 Pro (klee) o9-68" package in
 this folder. Help me install it safely. Rules for you:
 
 1. First read README.txt, install_linux.sh and install_windows.bat completely.
@@ -20,13 +20,18 @@ this folder. Help me install it safely. Rules for you:
      (if yes, I'm in fastbootd: tell me, don't continue).
    - Show me `fastboot getvar current-slot`. The script installs to THIS slot.
    - Verify the files with SHA256SUMS (Linux: sha256sum -c SHA256SUMS,
+     macOS: shasum -a 256 -c SHA256SUMS,
      Windows: certutil -hashfile for super.img at least).
 3. Ask me to confirm that I have a FULL backup of all partitions and Fenrir
    lk + preloader installed, and that I accept that ALL DATA WILL BE WIPED.
-   Wait for my answer.
+   Wait for my answer. Also explain the root choice (1 = root with BakaSU,
+   recommended; 2 = no root) and the USB debugging choice (1 = off, recommended;
+   2 = on, for testers) and let me decide.
 4. Open a NEW, separate terminal window and run the install script there
-   (Linux: sh install_linux.sh, Windows: install_windows.bat), so I can watch
-   the progress bar and type YES myself. Don't pipe YES into it.
+   (Linux: sh install_linux.sh, macOS: sh install_mac.sh,
+   Windows: install_windows.bat), so I can watch
+   the progress bar, answer the root and USB debugging questions and type YES myself. Don't pipe
+   answers into it.
 5. Watch it (read its output or ask me). Tell me when it finishes or which step
    failed.
 
@@ -37,7 +42,8 @@ Never, under any circumstance:
   protect1/2, md_sec, proinfo, seccfg);
 - reboot the phone if a step failed. Stop and show me the error instead.
 
-After the reboot: the first boot takes a few minutes. When setup is done, ADB
-works without a prompt (debug build). If something is broken, help me collect
+After the reboot: the first boot takes a few minutes. ADB is off
+unless I chose it in the installer: turn on Developer options > USB debugging and accept the prompt on the
+phone. If something is broken, help me collect
 `adb logcat -b all -d > logcat.txt` and describe the problem.
 ----------------------------------------------------------------------------

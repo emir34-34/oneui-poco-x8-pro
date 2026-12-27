@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal"
+    android:background="?android:attr/selectableItemBackgroundBorderless" android:paddingVertical="4dp">
+    <FrameLayout android:layout_width="64dp" android:layout_height="64dp" android:background="@drawable/mode_tile">
+        <ImageView android:id="@+id/icon" android:layout_width="34dp" android:layout_height="34dp" android:layout_gravity="center" />
+    </FrameLayout>
+    <TextView android:id="@+id/label" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center" android:textSize="14sp" android:maxLines="2" android:textColor="@color/klee_text" />
+    <androidx.appcompat.widget.AppCompatRadioButton android:id="@+id/radio" android:saveEnabled="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:clickable="false" android:focusable="false" android:minWidth="0dp" />
+</LinearLayout>

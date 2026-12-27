@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dev.oneuiproject.oneui.layout.ToolbarLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/toolbar" android:layout_width="match_parent" android:layout_height="match_parent"
+    app:title="@string/title" app:expandable="true" app:expanded="false" app:showSwitchBar="true">
+  <androidx.core.widget.NestedScrollView android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="match_parent"
+      android:fillViewport="true" android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="10dp" android:paddingBottom="32dp">
+
+      <com.klee.toys.RingPreviewView android:id="@+id/preview" android:layout_width="match_parent" android:layout_height="wrap_content" />
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="18dp" android:layout_marginTop="16dp"
+          android:text="@string/desc" android:textSize="15sp" android:lineSpacingMultiplier="1.15" android:textColor="@color/klee_text" />
+
+      <dev.oneuiproject.oneui.widget.Separator style="@style/Section" android:text="@string/mode" />
+      <dev.oneuiproject.oneui.widget.RoundedLinearLayout style="@style/Card" android:id="@+id/modes" android:orientation="horizontal" android:paddingHorizontal="12dp" android:paddingVertical="16dp" />
+
+      <LinearLayout android:id="@+id/sec_static" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <dev.oneuiproject.oneui.widget.Separator style="@style/Section" android:text="@string/cat_colors" />
+        <dev.oneuiproject.oneui.widget.RoundedLinearLayout style="@style/Card" android:paddingHorizontal="12dp" android:paddingVertical="16dp">
+          <LinearLayout android:id="@+id/presets" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" />
+          <LinearLayout android:id="@+id/corners" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="20dp" />
+        </dev.oneuiproject.oneui.widget.RoundedLinearLayout>
+      </LinearLayout>
+
+      <LinearLayout android:id="@+id/sec_anim" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <dev.oneuiproject.oneui.widget.Separator style="@style/Section" android:text="@string/anim" />
+        <dev.oneuiproject.oneui.widget.RoundedLinearLayout style="@style/Card">
+          <dev.oneuiproject.oneui.widget.RadioItemViewGroup android:id="@+id/anims" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+        </dev.oneuiproject.oneui.widget.RoundedLinearLayout>
+        <LinearLayout android:id="@+id/sec_accent" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+          <dev.oneuiproject.oneui.widget.Separator style="@style/Section" android:text="@string/accent" />
+          <dev.oneuiproject.oneui.widget.RoundedLinearLayout style="@style/Card" android:id="@+id/accents" android:orientation="horizontal" android:paddingHorizontal="12dp" android:paddingVertical="12dp" />
+        </LinearLayout>
+      </LinearLayout>
+
+      <LinearLayout android:id="@+id/sec_music" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <dev.oneuiproject.oneui.widget.Separator style="@style/Section" android:text="@string/m_music" />
+        <dev.oneuiproject.oneui.widget.RoundedLinearLayout style="@style/Card">
+          <dev.oneuiproject.oneui.widget.RadioItemViewGroup android:id="@+id/musics" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+        </dev.oneuiproject.oneui.widget.RoundedLinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="18dp" android:layout_marginTop="10dp"
+            android:text="@string/mic" android:textSize="13sp" android:textColor="@color/klee_text2" />
+      </LinearLayout>
+
+      <dev.oneuiproject.oneui.widget.Separator style="@style/Section" android:text="@string/brightness" />
+      <dev.oneuiproject.oneui.widget.RoundedLinearLayout style="@style/Card" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="12dp" android:paddingVertical="10dp">
+        <androidx.appcompat.widget.SeslSeekBar android:id="@+id/bri" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:max="100" app:seslSeekBarMode="expand" />
+        <TextView android:id="@+id/bri_text" android:layout_width="52dp" android:layout_height="wrap_content" android:gravity="center" android:textSize="14sp" android:textColor="@color/klee_text" />
+      </dev.oneuiproject.oneui.widget.RoundedLinearLayout>
+
+      <dev.oneuiproject.oneui.widget.Separator style="@style/Section" />
+      <dev.oneuiproject.oneui.widget.RoundedLinearLayout style="@style/Card">
+        <dev.oneuiproject.oneui.widget.CardItemView android:id="@+id/qs_add" android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:title="@string/qs_add" app:summary="@string/qs_sum" app:summaryMaxLines="4" app:showTopDivider="false" />
+      </dev.oneuiproject.oneui.widget.RoundedLinearLayout>
+    </LinearLayout>
+  </androidx.core.widget.NestedScrollView>
+</dev.oneuiproject.oneui.layout.ToolbarLayout>

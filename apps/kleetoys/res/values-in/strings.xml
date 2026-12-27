@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- tools/gen_strings.py uretir; elle duzenleme -->
+<resources>
+    <string name="title">LED cincin kamera</string>
+    <string name="summary">Warna, animasi, sinkronisasi musik</string>
+    <string name="on">Aktif</string>
+    <string name="off">Nonaktif</string>
+    <string name="cat_effect">Efek</string>
+    <string name="mode">Mode lampu</string>
+    <string name="m_static">Warna tetap</string>
+    <string name="m_anim">Animasi</string>
+    <string name="m_hyper">Sinkronisasi musik (HyperOS)</string>
+    <string name="m_klee">Sinkronisasi musik (bass)</string>
+    <string name="cat_colors">Warna</string>
+    <string name="preset">Prasetel</string>
+    <string name="p_custom">Kustom</string>
+    <string name="p_rainbow">Pelangi</string>
+    <string name="p_four">Empat warna</string>
+    <string name="p_mirror">Cermin</string>
+    <string name="corners">Warna sudut</string>
+    <string name="c_tl">Kiri atas</string>
+    <string name="c_tr">Kanan atas</string>
+    <string name="c_br">Kanan bawah</string>
+    <string name="c_bl">Kiri bawah</string>
+    <string name="cat_anim">Animasi</string>
+    <string name="anim">Gaya animasi</string>
+    <string name="accent">Warna animasi</string>
+    <string name="a0">Komet</string>
+    <string name="a1">Putaran pelangi</string>
+    <string name="a2">Bernapas</string>
+    <string name="a3">Polisi</string>
+    <string name="a4">Mengisi daya</string>
+    <string name="a5">Detak jantung</string>
+    <string name="a6">Aliran warna</string>
+    <string name="brightness">Kecerahan</string>
+    <string name="hue">Rona</string>
+    <string name="sat">Saturasi</string>
+    <string name="mic">Sinkronisasi musik memerlukan akses audio. Hanya tingkat volume yang dibaca, tidak ada yang direkam.</string>
+    <string name="notif_ch">Efek lampu</string>
+    <string name="notif_text">Lampu cincin kamera menyala</string>
+    <string name="notif_stop">Matikan</string>
+    <string name="footer">Cincin kamera POCO X8 Pro · 4 LED</string>
+    <string name="no_service">Layanan LED tidak tersedia</string>
+    <string name="no_hyper">Mode HyperOS tidak tersedia, menggunakan mode bass</string>
+    <string name="m_music">Musik</string>
+    <string name="desc">Menerangi keempat sudut cincin kamera dengan warna Anda, animasi, atau musik yang diputar.</string>
+    <string name="qs_add">Tambahkan ke panel cepat</string>
+    <string name="qs_sum">Ketuk untuk menyalakan atau mematikan lampu, tahan untuk mode dan warna</string>
+    <string name="qs_added">Sudah ada di panel cepat</string>
+    <string name="hyper_sum">Lampu musik asli Xiaomi</string>
+    <string name="bass_sum">Merah saat bass, biru untuk lainnya</string>
+</resources>

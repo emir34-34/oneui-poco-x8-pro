@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 18dp beyaz glif (Samsung ayar simgeleriyle ayni olcu): kamera halkasi + 4 kose LED -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="18dp" android:height="18dp" android:viewportWidth="18" android:viewportHeight="18">
+    <path android:fillColor="#fcfcff" android:fillType="evenOdd"
+        android:pathData="M9,4.6a4.4,4.4 0,1 0,0.001 0zM9,6.1a2.9,2.9 0,1 1,-0.001 0zM9,7.6a1.4,1.4 0,1 0,0.001 0z"/>
+    <path android:fillColor="#fcfcff"
+        android:pathData="M3.2,2.1a1.1,1.1 0,1 0,0.001 0zM14.8,2.1a1.1,1.1 0,1 0,0.001 0zM3.2,13.7a1.1,1.1 0,1 0,0.001 0zM14.8,13.7a1.1,1.1 0,1 0,0.001 0z"/>
+</vector>

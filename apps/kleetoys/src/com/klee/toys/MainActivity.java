@@ -1,267 +1,192 @@
 package com.klee.toys;
 
 import android.Manifest;
-import android.app.Activity;
-import android.app.AlertDialog;
-import android.content.SharedPreferences;
+import android.app.StatusBarManager;
+import android.content.ComponentName;
+import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.graphics.Color;
-import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.Icon;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.view.Gravity;
 import android.view.View;
-import android.widget.Button;
-import android.widget.GridLayout;
+import android.view.ViewGroup;
+import android.widget.CompoundButton;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.SeslSeekBar;
+import androidx.appcompat.widget.SeslSwitchBar;
+import androidx.picker3.app.SeslColorPickerDialog;
+import dev.oneuiproject.oneui.layout.ToolbarLayout;
+import dev.oneuiproject.oneui.widget.RadioItemView;
+import dev.oneuiproject.oneui.widget.RadioItemViewGroup;
+import java.util.function.IntConsumer;
 
-public class MainActivity extends Activity {
-    private Engine eng;
-    private SharedPreferences sp;
-    private TextView status;
-    private final View[] cornerViews = new View[4];
-    private int[] corners;
-    private final Handler ui = new Handler(Looper.getMainLooper());
-    private Runnable pendingMusic;
+/** Samsung Ayarlar'dan acilan sayfa. Durum LedController'da; burasi yalniz gosterir ve komut verir. */
+public class MainActivity extends AppCompatActivity {
+    static final String ASK_MIC = "com.klee.toys.ASK_MIC";
+    private static final int[] MODE_ICONS = {R.drawable.ic_mode_static, R.drawable.ic_mode_anim, R.drawable.ic_mode_music};
+    private static final int[] CORNER_NAMES = {R.string.c_tl, R.string.c_tr, R.string.c_br, R.string.c_bl};
 
-    static final int[][] PRESETS = {
-            {0xffff00, 0xff00ff, 0x00ffff, 0xffffff}, // Gokkusagi (ilk renk denemesi; kullanici cok begendi)
-            {0xff0000, 0x0000ff, 0x00ff00, 0xffff00}, // Dort Renk
-            {0xff0000, 0x0000ff, 0x0000ff, 0xff0000}, // Ayna: ust renkler alta (sol kirmizi, sag mavi)
-    };
-    static final String[] PRESET_NAMES = {"Gökkuşağı", "Dört Renk", "Ayna"};
-    static final int[] SWATCH = {0xff0000, 0xff6000, 0xffff00, 0x00ff00, 0x00ffff, 0x0000ff, 0xff00ff, 0xffffff};
+    private LedController led;
+    private SeslSwitchBar sw;
+    private SeslSeekBar bri;
+    private TextView briText;
+    private ViewGroup modes, presets, corners, accents;
+    private RadioItemViewGroup anims, musics;
+    private boolean syncing;
+    private final Runnable sync = this::sync;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        if (getActionBar() != null) getActionBar().hide();
-        eng = LedService.engine(this);
-        sp = getSharedPreferences("klee", MODE_PRIVATE);
-        corners = new int[4];
-        for (int i = 0; i < 4; i++) corners[i] = sp.getInt("c" + i, PRESETS[1][i]);
-        eng.accent = sp.getInt("accent", 0x00ffff);
-        eng.led.brightness = sp.getInt("bri", 100) / 100f;
-        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
-            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 2);
-        setContentView(build());
-        tick();
-    }
+        led = LedController.get(this);
+        setContentView(R.layout.activity_main);
+        ToolbarLayout tb = findViewById(R.id.toolbar);
+        tb.setShowNavigationButtonAsBack(true);
+        sw = tb.getSwitchBar();
+        modes = findViewById(R.id.modes); presets = findViewById(R.id.presets); corners = findViewById(R.id.corners);
+        accents = findViewById(R.id.accents); anims = findViewById(R.id.anims); musics = findViewById(R.id.musics);
+        bri = findViewById(R.id.bri); briText = findViewById(R.id.bri_text);
 
-    private int dp(int v) { return (int) (v * getResources().getDisplayMetrics().density); }
+        sw.addOnSwitchChangeListener((v, on) -> { if (!syncing) power(on); });
+        ((RingPreviewView) findViewById(R.id.preview)).setOnCorner(this::pickCorner);
 
-    private TextView title(LinearLayout p, String s) {
-        TextView t = new TextView(this);
-        t.setText(s); t.setTextSize(18); t.setPadding(0, dp(22), 0, dp(8));
-        t.setTypeface(t.getTypeface(), android.graphics.Typeface.BOLD);
-        p.addView(t);
-        return t;
-    }
+        for (int i = 0; i < 3; i++) {
+            final int m = i;
+            View v = add(modes, R.layout.item_mode, LedController.MODE_NAMES[i], () -> choose(m));
+            ((ImageView) v.findViewById(R.id.icon)).setImageResource(MODE_ICONS[i]);
+        }
+        for (int i = 0; i < 3; i++) {
+            final int[] c = LedController.PRESETS[i];
+            dot(add(presets, R.layout.item_dot, LedController.PRESET_NAMES[i], () -> led.setColors(c)), false, c);
+        }
+        for (int i = 0; i < 4; i++) { final int k = i; add(corners, R.layout.item_dot, CORNER_NAMES[i], () -> pickCorner(k)); }
+        for (int c : LedController.SWATCH) add(accents, R.layout.item_dot, 0, () -> led.setAccent(c));
+        add(accents, R.layout.item_dot, 0, () -> pick(led.accent(), led::setAccent));
 
-    private Button btn(String s, View.OnClickListener l) {
-        Button x = new Button(this);
-        x.setText(s); x.setAllCaps(false); x.setOnClickListener(l);
-        return x;
-    }
-
-    private LinearLayout row(LinearLayout p) {
-        LinearLayout r = new LinearLayout(this);
-        r.setOrientation(LinearLayout.HORIZONTAL);
-        p.addView(r);
-        return r;
-    }
-
-    private void addW(LinearLayout r, View v) {
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1);
-        lp.setMargins(dp(3), dp(3), dp(3), dp(3));
-        r.addView(v, lp);
-    }
-
-    private View build() {
-        ScrollView sv = new ScrollView(this);
-        LinearLayout p = new LinearLayout(this);
-        p.setOrientation(LinearLayout.VERTICAL);
-        p.setPadding(dp(18), dp(28), dp(18), dp(40));
-        sv.addView(p);
-
-        TextView h = new TextView(this);
-        h.setText("KleeToys"); h.setTextSize(30);
-        h.setTypeface(h.getTypeface(), android.graphics.Typeface.BOLD);
-        p.addView(h);
-        status = new TextView(this);
-        status.setTextSize(14); status.setAlpha(0.7f);
-        p.addView(status);
-
-        // Parlaklik + kapat
-        title(p, "Parlaklık");
-        SeekBar br = new SeekBar(this);
-        br.setMax(100); br.setProgress(Math.round(eng.led.brightness * 100));
-        br.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            public void onProgressChanged(SeekBar s, int v, boolean u) { eng.led.brightness = Math.max(0.03f, v / 100f); sp.edit().putInt("bri", v).apply(); }
-            public void onStartTrackingTouch(SeekBar s) { }
-            public void onStopTrackingTouch(SeekBar s) { }
+        for (int i = 0; i < Engine.ANIMS; i++) radio(anims, i, getString(LedController.ANIM_NAMES[i]), null);
+        radio(musics, 0, "HyperOS", getString(R.string.hyper_sum));
+        radio(musics, 1, getString(R.string.m_klee), getString(R.string.bass_sum));
+        anims.setOnCheckedChangeListener((g, id) -> { if (!syncing && id > 0) led.setAnim(id - 1); });
+        musics.setOnCheckedChangeListener((g, id) -> {
+            if (syncing || id <= 0) return;
+            if (id == 1 && !Engine.hyperAvailable(this)) { toast(R.string.no_hyper); sync(); return; }
+            led.setMusic(id == 1);
         });
-        p.addView(br);
-        LinearLayout r0 = row(p);
-        addW(r0, btn("Işıkları kapat", v -> { eng.stop(); stopService(new android.content.Intent(this, LedService.class)); }));
 
-        // Muzik
-        title(p, "Müzikle senkron");
-        LinearLayout rm = row(p);
-        Button hyper = btn("HyperOS", v -> music(true));
-        if (!Engine.hyperAvailable(this)) { hyper.setEnabled(false); hyper.setText("HyperOS (yok)"); }
-        addW(rm, hyper);
-        addW(rm, btn("Klee (bas kırmızı)", v -> music(false)));
-
-        // Hazir renkler
-        title(p, "Hazır renkler");
-        LinearLayout rp = row(p);
-        for (int i = 0; i < PRESETS.length; i++) {
-            final int k = i;
-            addW(rp, btn(PRESET_NAMES[i], v -> { corners = PRESETS[k].clone(); saveCorners(); refreshCorners(); go(() -> eng.setStatic(corners)); }));
-        }
-
-        // Koseler
-        title(p, "Köşeler (dokun, rengi seç)");
-        GridLayout g = new GridLayout(this);
-        g.setColumnCount(2);
-        int[] order = {0, 1, 3, 2}; // ekranda: ust sol, ust sag / alt sol, alt sag
-        String[] names = {"Üst sol", "Üst sağ", "Alt sağ", "Alt sol"};
-        for (int idx : order) {
-            View sw = new View(this);
-            GridLayout.LayoutParams lp = new GridLayout.LayoutParams();
-            lp.width = 0; lp.height = dp(64);
-            lp.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
-            lp.setMargins(dp(6), dp(6), dp(6), dp(6));
-            sw.setContentDescription(names[idx]);
-            sw.setOnClickListener(v -> pick(names[idx], corners[idx], c -> { corners[idx] = c; saveCorners(); refreshCorners(); go(() -> eng.setStatic(corners)); }));
-            cornerViews[idx] = sw;
-            g.addView(sw, lp);
-        }
-        p.addView(g);
-        refreshCorners();
-        LinearLayout rc = row(p);
-        addW(rc, btn("Köşeleri yak", v -> go(() -> eng.setStatic(corners))));
-
-        // Animasyonlar
-        title(p, "Animasyonlar");
-        for (int i = 0; i < Engine.ANIMS.length; i += 2) {
-            LinearLayout ra = row(p);
-            for (int j = i; j < Math.min(i + 2, Engine.ANIMS.length); j++) {
-                final int k = j;
-                addW(ra, btn(Engine.ANIMS[j], v -> go(() -> eng.setAnim(k))));
-            }
-        }
-        LinearLayout racc = row(p);
-        addW(racc, btn("Yıldız/nefes rengi", v -> pick("Animasyon rengi", eng.accent, c -> { eng.accent = c; sp.edit().putInt("accent", c).apply(); })));
-
-        TextView foot = new TextView(this);
-        foot.setText("\nPOCO X8 Pro kamera halkası · 4 LED\nOne UI klee portu için");
-        foot.setAlpha(0.5f); foot.setGravity(Gravity.CENTER);
-        p.addView(foot);
-        return sv;
+        bri.setOnSeekBarChangeListener(new SeslSeekBar.OnSeekBarChangeListener() {
+            @Override public void onProgressChanged(SeslSeekBar s, int v, boolean user) { if (user) led.setBrightness(v); }
+            @Override public void onStartTrackingTouch(SeslSeekBar s) { }
+            @Override public void onStopTrackingTouch(SeslSeekBar s) { }
+        });
+        findViewById(R.id.qs_add).setOnClickListener(v -> getSystemService(StatusBarManager.class).requestAddTileService(
+                new ComponentName(this, LedTileService.class), getString(R.string.title), Icon.createWithResource(this, R.drawable.ic_qs_led),
+                getMainExecutor(), r -> { if (r == StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED) toast(R.string.qs_added); }));
+        if (b == null) handle(getIntent());
     }
 
-    private void go(Runnable r) { LedService.ensure(this); r.run(); }
+    @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); handle(i); }
+    private void handle(Intent i) { if (ASK_MIC.equals(i.getAction())) choose(LedController.MUSIC); }
 
-    private void music(boolean hyper) {
-        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-            pendingMusic = () -> go(() -> eng.setMusic(hyper));
-            requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 1);
-            return;
-        }
-        go(() -> eng.setMusic(hyper));
+    @Override protected void onStart() { super.onStart(); led.listen(sync); sync(); }
+    @Override protected void onStop() { led.unlisten(sync); super.onStop(); }
+
+    // ---------------- Komutlar ----------------
+    private void power(boolean on) {
+        if (!on) LedService.turnOff(this);
+        else if (led.canPlay()) LedService.turnOn(this);
+        else { askMic(); sync(); }
     }
+
+    /** Muzik modu ses izni ister; izin yoksa once sorulur, verilmezse mod degismez. */
+    private void choose(int mode) {
+        if (mode == LedController.MUSIC && !micOk()) { askMic(); return; }
+        led.setMode(mode);
+        if (led.isOn()) LedService.turnOn(this); // on plan turu moda gore degisir
+    }
+
+    private boolean micOk() { return checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED; }
+    private void askMic() { requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 1); }
 
     @Override public void onRequestPermissionsResult(int code, String[] p, int[] r) {
-        if (code == 1) {
-            if (r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED && pendingMusic != null) pendingMusic.run();
-            else Toast.makeText(this, "Müzik için ses izni gerekli (yalnız ses seviyesi okunur, kayıt yapılmaz)", Toast.LENGTH_LONG).show();
-            pendingMusic = null;
+        super.onRequestPermissionsResult(code, p, r);
+        if (code != 1) return;
+        if (micOk()) choose(LedController.MUSIC); else toast(R.string.mic);
+    }
+
+    private void pickCorner(int k) {
+        int[] c = led.colors();
+        pick(c[k], v -> { int[] n = led.colors(); n[k] = v; led.setColors(n); });
+    }
+
+    private void pick(int now, IntConsumer done) {
+        SeslColorPickerDialog d = new SeslColorPickerDialog(this, c -> done.accept(c & 0xffffff), now | 0xff000000, new int[0], false);
+        d.setTransparencyControlEnabled(false);
+        d.show();
+    }
+
+    private void toast(int s) { Toast.makeText(this, s, Toast.LENGTH_LONG).show(); }
+
+    // ---------------- Gorunum ----------------
+    private View add(ViewGroup to, int layout, int label, Runnable click) {
+        View v = getLayoutInflater().inflate(layout, to, false);
+        TextView t = v.findViewById(R.id.label);
+        if (label == 0) t.setVisibility(View.GONE); else t.setText(label);
+        v.setOnClickListener(x -> click.run());
+        to.addView(v);
+        return v;
+    }
+
+    private void radio(RadioItemViewGroup g, int i, String title, String sum) {
+        RadioItemView v = new RadioItemView(this, null);
+        v.setId(i + 1);
+        v.setSaveFromParentEnabled(false); // secim LedController'dan gelir
+        v.setTitle(title);
+        if (sum != null) v.setSummary(sum);
+        v.setShowTopDivider(i > 0);
+        g.addView(v, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    }
+
+    private void dot(View v, boolean selected, int... c) {
+        ((ImageView) v.findViewById(R.id.dot)).setImageDrawable(new DotsDrawable(getColor(R.color.klee_dot_edge), c));
+        v.findViewById(R.id.ring).setVisibility(selected ? View.VISIBLE : View.INVISIBLE);
+        v.setSelected(selected);
+    }
+
+    private void show(int id, boolean on) { findViewById(id).setVisibility(on ? View.VISIBLE : View.GONE); }
+
+    private void sync() {
+        syncing = true;
+        int mode = led.mode();
+        sw.setChecked(led.isOn());
+        for (int i = 0; i < 3; i++) {
+            ((CompoundButton) modes.getChildAt(i).findViewById(R.id.radio)).setChecked(i == mode);
+            modes.getChildAt(i).setSelected(i == mode);
         }
-    }
+        show(R.id.sec_static, mode == LedController.STATIC);
+        show(R.id.sec_anim, mode == LedController.ANIM);
+        show(R.id.sec_accent, led.usesAccent());
+        show(R.id.sec_music, mode == LedController.MUSIC);
 
-    private void saveCorners() {
-        SharedPreferences.Editor e = sp.edit();
-        for (int i = 0; i < 4; i++) e.putInt("c" + i, corners[i]);
-        e.apply();
-    }
-
-    private void refreshCorners() {
-        for (int i = 0; i < 4; i++) {
-            if (cornerViews[i] == null) continue;
-            GradientDrawable d = new GradientDrawable();
-            d.setCornerRadius(dp(16));
-            d.setColor(0xff000000 | corners[i]);
-            d.setStroke(dp(1), 0x40888888);
-            cornerViews[i].setBackground(d);
+        int[] c = led.colors();
+        for (int i = 0; i < 3; i++) dot(presets.getChildAt(i), i == led.preset(), LedController.PRESETS[i]);
+        for (int i = 0; i < 4; i++) dot(corners.getChildAt(i), false, c[i]);
+        boolean known = false;
+        int n = LedController.SWATCH.length;
+        for (int i = 0; i < n; i++) {
+            boolean s = LedController.SWATCH[i] == led.accent();
+            known |= s;
+            dot(accents.getChildAt(i), s, LedController.SWATCH[i]);
+            accents.getChildAt(i).setContentDescription(String.format("#%06X", LedController.SWATCH[i]));
         }
+        dot(accents.getChildAt(n), !known, (int[]) null);
+        accents.getChildAt(n).setContentDescription(getString(R.string.p_custom));
+
+        anims.check(led.anim() + 1);
+        musics.check(led.hyper() ? 1 : 2);
+        if (bri.getProgress() != led.brightness()) bri.setProgress(led.brightness());
+        briText.setText(led.brightness() + "%");
+        syncing = false;
     }
-
-    interface ColorCb { void on(int c); }
-
-    private void pick(String what, int cur, ColorCb cb) {
-        LinearLayout l = new LinearLayout(this);
-        l.setOrientation(LinearLayout.VERTICAL);
-        l.setPadding(dp(20), dp(10), dp(20), dp(0));
-        View prev = new View(this);
-        GradientDrawable pd = new GradientDrawable(); pd.setCornerRadius(dp(14));
-        prev.setBackground(pd);
-        l.addView(prev, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(56)));
-        float[] hsv = new float[3];
-        Color.colorToHSV(0xff000000 | cur, hsv);
-        final int[] val = {cur};
-        SeekBar hue = new SeekBar(this), sat = new SeekBar(this);
-        hue.setMax(359); hue.setProgress((int) hsv[0]);
-        sat.setMax(100); sat.setProgress((int) (hsv[1] * 100));
-        Runnable upd = () -> { val[0] = Engine.hsv(hue.getProgress(), sat.getProgress() / 100f, 1f); pd.setColor(0xff000000 | val[0]); };
-        SeekBar.OnSeekBarChangeListener ls = new SeekBar.OnSeekBarChangeListener() {
-            public void onProgressChanged(SeekBar s, int v, boolean u) { upd.run(); }
-            public void onStartTrackingTouch(SeekBar s) { }
-            public void onStopTrackingTouch(SeekBar s) { }
-        };
-        hue.setOnSeekBarChangeListener(ls); sat.setOnSeekBarChangeListener(ls);
-        TextView th = new TextView(this); th.setText("Renk tonu"); th.setPadding(0, dp(12), 0, 0);
-        TextView ts = new TextView(this); ts.setText("Doygunluk");
-        l.addView(th); l.addView(hue); l.addView(ts); l.addView(sat);
-        LinearLayout sw = new LinearLayout(this);
-        sw.setPadding(0, dp(10), 0, dp(6));
-        for (int c : SWATCH) {
-            View v = new View(this);
-            GradientDrawable d = new GradientDrawable(); d.setShape(GradientDrawable.OVAL); d.setColor(0xff000000 | c); d.setStroke(dp(1), 0x40888888);
-            v.setBackground(d);
-            v.setOnClickListener(x -> {
-                float[] q = new float[3]; Color.colorToHSV(0xff000000 | c, q);
-                hue.setProgress((int) q[0]); sat.setProgress((int) (q[1] * 100));
-                val[0] = c; pd.setColor(0xff000000 | c);
-            });
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(32), 1);
-            lp.setMargins(dp(3), 0, dp(3), 0);
-            sw.addView(v, lp);
-        }
-        l.addView(sw);
-        pd.setColor(0xff000000 | cur);
-        new AlertDialog.Builder(this)
-                .setTitle(what)
-                .setView(l)
-                .setPositiveButton("Tamam", (d, w) -> cb.on(val[0]))
-                .setNegativeButton("Vazgeç", null)
-                .show();
-    }
-
-    private void tick() {
-        String m;
-        switch (eng.mode()) {
-            case Engine.OFF: m = "Kapalı"; break;
-            default: m = eng.status;
-        }
-        status.setText("Durum: " + m + "\nLED servisi: " + eng.led.transport());
-        ui.postDelayed(this::tick, 500);
-    }
-
-    @Override protected void onDestroy() { ui.removeCallbacksAndMessages(null); super.onDestroy(); }
 }

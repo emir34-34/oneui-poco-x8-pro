@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- tools/gen_strings.py uretir; elle duzenleme -->
+<resources>
+    <string name="title">Đèn LED vòng camera</string>
+    <string name="summary">Màu sắc, hiệu ứng động, đồng bộ nhạc</string>
+    <string name="on">Bật</string>
+    <string name="off">Tắt</string>
+    <string name="cat_effect">Hiệu ứng</string>
+    <string name="mode">Chế độ đèn</string>
+    <string name="m_static">Màu cố định</string>
+    <string name="m_anim">Hiệu ứng động</string>
+    <string name="m_hyper">Đồng bộ nhạc (HyperOS)</string>
+    <string name="m_klee">Đồng bộ nhạc (bass)</string>
+    <string name="cat_colors">Màu sắc</string>
+    <string name="preset">Cài đặt sẵn</string>
+    <string name="p_custom">Tùy chỉnh</string>
+    <string name="p_rainbow">Cầu vồng</string>
+    <string name="p_four">Bốn màu</string>
+    <string name="p_mirror">Gương</string>
+    <string name="corners">Màu các góc</string>
+    <string name="c_tl">Trên trái</string>
+    <string name="c_tr">Trên phải</string>
+    <string name="c_br">Dưới phải</string>
+    <string name="c_bl">Dưới trái</string>
+    <string name="cat_anim">Hiệu ứng động</string>
+    <string name="anim">Kiểu hiệu ứng</string>
+    <string name="accent">Màu hiệu ứng</string>
+    <string name="a0">Sao chổi</string>
+    <string name="a1">Cầu vồng xoay</string>
+    <string name="a2">Nhịp thở</string>
+    <string name="a3">Cảnh sát</string>
+    <string name="a4">Đang sạc</string>
+    <string name="a5">Nhịp tim</string>
+    <string name="a6">Dòng màu</string>
+    <string name="brightness">Độ sáng</string>
+    <string name="hue">Sắc độ</string>
+    <string name="sat">Độ bão hòa</string>
+    <string name="mic">Đồng bộ nhạc cần quyền truy cập âm thanh. Chỉ đọc mức âm lượng, không ghi âm.</string>
+    <string name="notif_ch">Hiệu ứng đèn</string>
+    <string name="notif_text">Đèn vòng camera đang bật</string>
+    <string name="notif_stop">Tắt</string>
+    <string name="footer">Vòng camera POCO X8 Pro · 4 LED</string>
+    <string name="no_service">Dịch vụ LED không khả dụng</string>
+    <string name="no_hyper">Không có chế độ HyperOS, đang dùng chế độ bass</string>
+    <string name="m_music">Nhạc</string>
+    <string name="desc">Thắp sáng bốn góc vòng camera bằng màu của bạn, hiệu ứng động hoặc theo bản nhạc đang phát.</string>
+    <string name="qs_add">Thêm vào bảng cài đặt nhanh</string>
+    <string name="qs_sum">Chạm để bật hoặc tắt đèn, chạm và giữ để chọn chế độ và màu</string>
+    <string name="qs_added">Đã có trong bảng cài đặt nhanh</string>
+    <string name="hyper_sum">Đèn nhạc gốc của Xiaomi</string>
+    <string name="bass_sum">Đỏ khi có bass, xanh dương cho phần còn lại</string>
+</resources>

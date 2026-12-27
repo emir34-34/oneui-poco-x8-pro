@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- tools/gen_strings.py uretir; elle duzenleme -->
+<resources>
+    <string name="title">إضاءة حلقة الكاميرا</string>
+    <string name="summary">الألوان والرسوم المتحركة ومزامنة الموسيقى</string>
+    <string name="on">تشغيل</string>
+    <string name="off">إيقاف</string>
+    <string name="cat_effect">التأثير</string>
+    <string name="mode">وضع الإضاءة</string>
+    <string name="m_static">ألوان ثابتة</string>
+    <string name="m_anim">رسوم متحركة</string>
+    <string name="m_hyper">مزامنة الموسيقى (HyperOS)</string>
+    <string name="m_klee">مزامنة الموسيقى (الجهير)</string>
+    <string name="cat_colors">الألوان</string>
+    <string name="preset">إعداد مسبق</string>
+    <string name="p_custom">مخصص</string>
+    <string name="p_rainbow">قوس قزح</string>
+    <string name="p_four">أربعة ألوان</string>
+    <string name="p_mirror">مرآة</string>
+    <string name="corners">ألوان الزوايا</string>
+    <string name="c_tl">أعلى اليسار</string>
+    <string name="c_tr">أعلى اليمين</string>
+    <string name="c_br">أسفل اليمين</string>
+    <string name="c_bl">أسفل اليسار</string>
+    <string name="cat_anim">الرسوم المتحركة</string>
+    <string name="anim">نمط الحركة</string>
+    <string name="accent">لون الحركة</string>
+    <string name="a0">مذنب</string>
+    <string name="a1">دوران قوس قزح</string>
+    <string name="a2">تنفس</string>
+    <string name="a3">شرطة</string>
+    <string name="a4">شحن</string>
+    <string name="a5">نبض القلب</string>
+    <string name="a6">تدفق الألوان</string>
+    <string name="brightness">السطوع</string>
+    <string name="hue">درجة اللون</string>
+    <string name="sat">التشبع</string>
+    <string name="mic">تحتاج مزامنة الموسيقى إلى إذن الصوت. تتم قراءة مستوى الصوت فقط ولا يتم تسجيل أي شيء.</string>
+    <string name="notif_ch">تأثيرات الإضاءة</string>
+    <string name="notif_text">أضواء حلقة الكاميرا قيد التشغيل</string>
+    <string name="notif_stop">إيقاف</string>
+    <string name="footer">حلقة كاميرا POCO X8 Pro · 4 مصابيح</string>
+    <string name="no_service">خدمة الإضاءة غير متاحة</string>
+    <string name="no_hyper">وضع HyperOS غير متاح، يتم استخدام وضع الجهير</string>
+    <string name="m_music">الموسيقى</string>
+    <string name="desc">يضيء الزوايا الأربع لحلقة الكاميرا بألوانك أو بالرسوم المتحركة أو مع الموسيقى قيد التشغيل.</string>
+    <string name="qs_add">إضافة إلى اللوحة السريعة</string>
+    <string name="qs_sum">انقر لتشغيل الضوء أو إيقافه، واضغط مطولاً لعرض الأوضاع والألوان</string>
+    <string name="qs_added">موجود بالفعل في اللوحة السريعة</string>
+    <string name="hyper_sum">ضوء الموسيقى الأصلي من Xiaomi</string>
+    <string name="bass_sum">أحمر مع الجهير وأزرق مع البقية</string>
+</resources>

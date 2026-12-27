@@ -2,7 +2,7 @@
 # Kullanım: build_split.sh <iter_dizini> : NORMAL KURULUM hazırlığı (DSU değil). Tek DSU ağacını
 # system / system_ext / product bölüm imajlarına ayırır (erofs). Telefona hiçbir şey yazmaz.
 set -e
-I="$(realpath "$1")"; T="/home/administrator/Desktop/one ui port new*/tools/port"; O="$I/split"; mkdir -p "$O"
+I="$(realpath "$1")"; T="$(dirname "$(realpath "$0")")/port"; O="$I/split"; mkdir -p "$O"
 ST=$(mktemp -d -p "$O"); trap 'unshare --map-auto --map-root-user rm -rf "$ST"' EXIT
 mk(){ # $1 ad, $2 kaynak, $3 bağlama noktası
   unshare --map-auto --map-root-user "$T/erofs/bin/mkfs.erofs" -zlz4hc,9 --file-contexts="$I/file_contexts" --mount-point=$3 -T 1640995200 "$O/$1.img" "$2" 2>&1 | tail -1

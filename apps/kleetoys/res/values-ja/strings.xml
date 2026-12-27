@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- tools/gen_strings.py uretir; elle duzenleme -->
+<resources>
+    <string name="title">カメラリング LED</string>
+    <string name="summary">色、アニメーション、音楽連動</string>
+    <string name="on">オン</string>
+    <string name="off">オフ</string>
+    <string name="cat_effect">エフェクト</string>
+    <string name="mode">ライトモード</string>
+    <string name="m_static">固定色</string>
+    <string name="m_anim">アニメーション</string>
+    <string name="m_hyper">音楽連動 (HyperOS)</string>
+    <string name="m_klee">音楽連動 (低音)</string>
+    <string name="cat_colors">色</string>
+    <string name="preset">プリセット</string>
+    <string name="p_custom">カスタム</string>
+    <string name="p_rainbow">レインボー</string>
+    <string name="p_four">4色</string>
+    <string name="p_mirror">ミラー</string>
+    <string name="corners">コーナーの色</string>
+    <string name="c_tl">左上</string>
+    <string name="c_tr">右上</string>
+    <string name="c_br">右下</string>
+    <string name="c_bl">左下</string>
+    <string name="cat_anim">アニメーション</string>
+    <string name="anim">アニメーションスタイル</string>
+    <string name="accent">アニメーションの色</string>
+    <string name="a0">彗星</string>
+    <string name="a1">レインボー回転</string>
+    <string name="a2">呼吸</string>
+    <string name="a3">パトライト</string>
+    <string name="a4">充電</string>
+    <string name="a5">鼓動</string>
+    <string name="a6">カラーフロー</string>
+    <string name="brightness">明るさ</string>
+    <string name="hue">色相</string>
+    <string name="sat">彩度</string>
+    <string name="mic">音楽連動にはオーディオへのアクセスが必要です。音量のみを読み取り、録音はしません。</string>
+    <string name="notif_ch">ライトエフェクト</string>
+    <string name="notif_text">カメラリングのライトがオンです</string>
+    <string name="notif_stop">オフにする</string>
+    <string name="footer">POCO X8 Pro カメラリング · 4 LED</string>
+    <string name="no_service">LED サービスを利用できません</string>
+    <string name="no_hyper">HyperOS モードは利用できないため、低音モードを使用します</string>
+    <string name="m_music">音楽</string>
+    <string name="desc">カメラリングの四隅を、好きな色やアニメーション、再生中の音楽に合わせて光らせます。</string>
+    <string name="qs_add">クイックパネルに追加</string>
+    <string name="qs_sum">タップでオン/オフ、長押しでモードと色を選択</string>
+    <string name="qs_added">すでにクイックパネルにあります</string>
+    <string name="hyper_sum">Xiaomi 純正の音楽ライト</string>
+    <string name="bass_sum">低音は赤、それ以外は青</string>
+</resources>

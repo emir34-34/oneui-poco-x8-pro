@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- tools/gen_strings.py uretir; elle duzenleme -->
+<resources>
+    <string name="title">LED del anillo de cámara</string>
+    <string name="summary">Colores, animaciones, sincronización musical</string>
+    <string name="on">Activado</string>
+    <string name="off">Desactivado</string>
+    <string name="cat_effect">Efecto</string>
+    <string name="mode">Modo de luz</string>
+    <string name="m_static">Colores fijos</string>
+    <string name="m_anim">Animación</string>
+    <string name="m_hyper">Sincronización musical (HyperOS)</string>
+    <string name="m_klee">Sincronización musical (graves)</string>
+    <string name="cat_colors">Colores</string>
+    <string name="preset">Ajuste predefinido</string>
+    <string name="p_custom">Personalizado</string>
+    <string name="p_rainbow">Arcoíris</string>
+    <string name="p_four">Cuatro colores</string>
+    <string name="p_mirror">Espejo</string>
+    <string name="corners">Colores de las esquinas</string>
+    <string name="c_tl">Arriba a la izquierda</string>
+    <string name="c_tr">Arriba a la derecha</string>
+    <string name="c_br">Abajo a la derecha</string>
+    <string name="c_bl">Abajo a la izquierda</string>
+    <string name="cat_anim">Animación</string>
+    <string name="anim">Estilo de animación</string>
+    <string name="accent">Color de animación</string>
+    <string name="a0">Cometa</string>
+    <string name="a1">Arcoíris giratorio</string>
+    <string name="a2">Respiración</string>
+    <string name="a3">Policía</string>
+    <string name="a4">Carga</string>
+    <string name="a5">Latido</string>
+    <string name="a6">Flujo de color</string>
+    <string name="brightness">Brillo</string>
+    <string name="hue">Tono</string>
+    <string name="sat">Saturación</string>
+    <string name="mic">La sincronización musical necesita acceso al audio. Solo se lee el volumen, no se graba nada.</string>
+    <string name="notif_ch">Efectos de luz</string>
+    <string name="notif_text">Las luces del anillo de cámara están encendidas</string>
+    <string name="notif_stop">Apagar</string>
+    <string name="footer">Anillo de cámara POCO X8 Pro · 4 LED</string>
+    <string name="no_service">El servicio LED no está disponible</string>
+    <string name="no_hyper">Modo HyperOS no disponible, se usa el modo graves</string>
+    <string name="m_music">Música</string>
+    <string name="desc">Ilumina las cuatro esquinas del anillo de cámara con tus colores, animaciones o la música que suena.</string>
+    <string name="qs_add">Añadir al panel rápido</string>
+    <string name="qs_sum">Toca para encender o apagar la luz, mantén pulsado para ver modos y colores</string>
+    <string name="qs_added">Ya está en el panel rápido</string>
+    <string name="hyper_sum">La luz musical original de Xiaomi</string>
+    <string name="bass_sum">Rojo con los graves, azul con el resto</string>
+</resources>

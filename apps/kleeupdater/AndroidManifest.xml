@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.REBOOT" />
+    <!-- Baslatici simgesi yok: Ayarlar > Yazilim guncelleme satirindan acilir (SecSettings yamasi, tools/patch_settings_updater.sh). -->
+    <application android:name=".App" android:label="@string/title" android:icon="@drawable/ic_update" android:theme="@style/KleeTheme"
+        android:supportsRtl="true" android:allowBackup="false" android:networkSecurityConfig="@xml/net">
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden">
+            <!-- Ayarlar'in Samsung FOTA'ya gonderdigi eylemler; yama yalniz paket adini degistirir -->
+            <intent-filter>
+                <action android:name="com.wssyncmldm.SOFTWARE_UPDATE_SETTINGS" />
+                <action android:name="com.wssyncmldm.UserInitEntryActivity" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <service android:name=".DownloadService" android:exported="false" android:foregroundServiceType="dataSync" />
+        <service android:name=".CheckJob" android:exported="true" android:permission="android.permission.BIND_JOB_SERVICE" />
+        <!-- Ayarlar aramasi (eskiden FotaAgent saglardi) -->
+        <provider android:name=".SearchProvider" android:authorities="com.klee.updater.search" android:exported="true" android:multiprocess="false"
+            android:grantUriPermissions="true" android:permission="android.permission.READ_SEARCH_INDEXABLES">
+            <intent-filter><action android:name="android.content.action.SEARCH_INDEXABLES_PROVIDER" /></intent-filter>
+            <meta-data android:name="com.samsung.android.settings.require_settings_key" android:value="update_check_screen" />
+            <meta-data android:name="com.samsung.android.settings.require_settings_title" android:resource="@string/title" />
+        </provider>
+        <receiver android:name=".BootReceiver" android:exported="false">
+            <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter>
+        </receiver>
+    </application>
+</manifest>

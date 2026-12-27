@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- tools/gen_strings.py uretir; elle duzenleme -->
+<resources>
+    <string name="title">Kamera halkası LED</string>
+    <string name="summary">Renkler, animasyonlar, müzik senkronu</string>
+    <string name="on">Açık</string>
+    <string name="off">Kapalı</string>
+    <string name="cat_effect">Efekt</string>
+    <string name="mode">Işık modu</string>
+    <string name="m_static">Sabit renkler</string>
+    <string name="m_anim">Animasyon</string>
+    <string name="m_hyper">Müzik senkronu (HyperOS)</string>
+    <string name="m_klee">Müzik senkronu (bas)</string>
+    <string name="cat_colors">Renkler</string>
+    <string name="preset">Hazır ayar</string>
+    <string name="p_custom">Özel</string>
+    <string name="p_rainbow">Gökkuşağı</string>
+    <string name="p_four">Dört renk</string>
+    <string name="p_mirror">Ayna</string>
+    <string name="corners">Köşe renkleri</string>
+    <string name="c_tl">Üst sol</string>
+    <string name="c_tr">Üst sağ</string>
+    <string name="c_br">Alt sağ</string>
+    <string name="c_bl">Alt sol</string>
+    <string name="cat_anim">Animasyon</string>
+    <string name="anim">Animasyon stili</string>
+    <string name="accent">Animasyon rengi</string>
+    <string name="a0">Kuyruklu yıldız</string>
+    <string name="a1">Gökkuşağı dönüşü</string>
+    <string name="a2">Nefes</string>
+    <string name="a3">Polis</string>
+    <string name="a4">Şarj</string>
+    <string name="a5">Kalp atışı</string>
+    <string name="a6">Renk akışı</string>
+    <string name="brightness">Parlaklık</string>
+    <string name="hue">Renk tonu</string>
+    <string name="sat">Doygunluk</string>
+    <string name="mic">Müzik senkronu için ses izni gerekir. Yalnızca ses seviyesi okunur, kayıt yapılmaz.</string>
+    <string name="notif_ch">Işık efektleri</string>
+    <string name="notif_text">Kamera halkası ışıkları açık</string>
+    <string name="notif_stop">Kapat</string>
+    <string name="footer">POCO X8 Pro kamera halkası · 4 LED</string>
+    <string name="no_service">LED servisine ulaşılamıyor</string>
+    <string name="no_hyper">HyperOS modu yok, bas moduna geçildi</string>
+    <string name="m_music">Müzik</string>
+    <string name="desc">Kamera halkasının dört köşesini renklerinizle, animasyonlarla ya da çalan müzikle aydınlatır.</string>
+    <string name="qs_add">Hızlı panele ekle</string>
+    <string name="qs_sum">Dokununca ışık açılır ya da kapanır, basılı tutunca modlar ve renkler çıkar</string>
+    <string name="qs_added">Hızlı panelde zaten var</string>
+    <string name="hyper_sum">Xiaomi\'nin orijinal müzik ışığı</string>
+    <string name="bass_sum">Bas vurunca kırmızı, diğer seslerde mavi</string>
+</resources>

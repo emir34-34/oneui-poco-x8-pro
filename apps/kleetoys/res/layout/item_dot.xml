@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal"
+    android:background="?android:attr/selectableItemBackgroundBorderless">
+    <FrameLayout android:layout_width="44dp" android:layout_height="44dp">
+        <ImageView android:id="@+id/dot" android:layout_width="30dp" android:layout_height="30dp" android:layout_gravity="center" />
+        <ImageView android:id="@+id/ring" android:layout_width="40dp" android:layout_height="40dp" android:layout_gravity="center" android:src="@drawable/dot_ring" />
+    </FrameLayout>
+    <TextView android:id="@+id/label" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="center" android:textSize="12sp" android:maxLines="2" android:textColor="@color/klee_text2" />
+</LinearLayout>

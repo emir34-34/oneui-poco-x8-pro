@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="klee_text">#ff000000</color>
+    <color name="klee_text2">#ff808085</color>
+    <color name="klee_accent">#ff387aff</color>
+    <color name="klee_on_accent">#ffffffff</color>
+    <color name="klee_chip">#14000000</color>
+    <color name="klee_ring">#ff387aff</color>
+    <color name="klee_dot_edge">#26000000</color>
+    <!-- cizim karti -->
+    <color name="art_from">#ffe4e2ed</color>
+    <color name="art_to">#ffd6d8e6</color>
+    <color name="art_edge">#ff5a5e68</color>
+    <color name="art_body1">#ff41454f</color>
+    <color name="art_body2">#ff2b2e36</color>
+    <color name="art_island">#ff363a43</color>
+    <color name="art_ring">#ff8b9099</color>
+</resources>
