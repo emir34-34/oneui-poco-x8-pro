@@ -147,18 +147,20 @@ a reference rather than a one-command build. The DSU scripts, the module loader,
 
 ## Banners
 
-The banner at the top (`docs/banner.png`) was made with ChatGPT from the photo
+The banner at the top (`docs/banner.png`, o9-68) was made with ChatGPT from the previous banner and a photo
 of the real device. Free to use for posts about the project.
-
-![Banner](docs/banner.png)
 
 ### Outdated banners
 
-From the One UI 8.5 / DSU days, kept for history.
+Kept for history: the o9-65 test build, and the One UI 8.5 / DSU days.
 
-| `docs/banner_old.png` (ChatGPT) | `docs/banner2.jpg` (Gemini) | `docs/banner3.png` (hand-made from the photo) |
-|---|---|---|
-| ![Old banner](docs/banner_old.png) | ![Banner 2](docs/banner2.jpg) | ![Banner 3](docs/banner3.png) |
+| `docs/banner_o9-65.png` (ChatGPT) | `docs/banner_old.png` (ChatGPT) |
+|---|---|
+| ![o9-65 banner](docs/banner_o9-65.png) | ![Old banner](docs/banner_old.png) |
+
+| `docs/banner2.jpg` (Gemini) | `docs/banner3.png` (hand-made from the photo) |
+|---|---|
+| ![Banner 2](docs/banner2.jpg) | ![Banner 3](docs/banner3.png) |
 
 ## Credits
 
